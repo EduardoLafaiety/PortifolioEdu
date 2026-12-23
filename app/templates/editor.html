@@ -1,0 +1,24 @@
+{% macro editor(p, t, icon, accent) %}
+<div class="editor" role="region" aria-label="{{ t('Editor interativo', 'Interactive editor') }} developer.py">
+  <div class="titlebar flex items-center justify-between">
+    <div aria-hidden="true" class="lights flex gap-2"><i></i><i></i><i></i></div>
+    <span class="flex items-center gap-2">{{ icon('python') }}developer.py</span>
+    <button class="icon-btn" data-copy="code" aria-label="{{ t('Copiar código','Copy code') }}">{{ icon('copy') }}</button>
+  </div>
+  <code class="block">
+    <span class="line"><span class="variable">eduardo</span> <span class="operator">=</span> <span class="brace">{</span></span>
+    {% for key, value in [('name', p.name), ('role', 'Software & AI Engineer'), ('color', accent), ('theme', 'dark'), ('language', t('português','english'))] %}
+    <span class="line indent-code"><span class="key">"{{ key }}"</span>: {% if key in ['name','role'] %}<span class="string">"{{ value }}"</span>{% else %}<label class="edit {{ key }}">{% if key == 'color' %}<i class="swatch"></i>{% endif %}"<span data-value="{{ key }}">{{ value }}</span>"{{ icon('chevron-down') }}{% if key == 'color' %}<input type="color" value="{{ accent }}" aria-label="{{ t('Cor de destaque','Accent color') }}">{% else %}<select data-setting="{{ key }}" aria-label="{{ (t('Tema','Theme') if key == 'theme' else t('Idioma','Language')) }}">
+    {% for val, text in ([('dark','dark'),('light','light')] if key == 'theme' else [('pt','português'),('en','english')]) %}<option value="{{ val }}" {{ 'selected' if val == p.lang else '' }}>{{ text }}</option>{% endfor %}
+    </select>{% endif %}</label>{% endif %},</span>
+    {% endfor %}
+    <span class="line brace">}</span>
+    <span class="line"></span>
+    <span class="line comment"># {{ p.open }}</span>
+  </code>
+  <div class="hint flex items-center gap-2.5">
+    {{ icon('mouse-pointer-click') }}{{ t('Clique nos valores para personalizar o site', 'Click the values to customize the site') }}
+    <button hidden data-reset>{{ t('Restaurar','Reset') }}</button>
+  </div>
+</div>
+{% endmacro %}

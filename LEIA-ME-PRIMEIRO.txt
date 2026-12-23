@@ -1,0 +1,17 @@
+﻿PORTFÓLIO DE EDUARDO LOPES
+
+Para ver o site, extraia o ZIP e abra index.html no navegador. A prévia funciona sem instalação.
+
+COMO ENVIAR AO GITHUB
+
+1. Entre no GitHub com a conta EduardoLafaiety.
+2. Para manter o site atual intacto, crie um repositório vazio em https://github.com/new com um nome diferente, como portfolio-fastapi. Outra opção é criar uma branch chamada portfolio-fastapi no repositório Portifolio e selecioná-la antes do envio.
+3. Escolha “uploading an existing file” no repositório novo ou “Add file” e “Upload files” na branch nova.
+4. Arraste o conteúdo da pasta extraída. Na raiz do repositório devem aparecer index.html, Dockerfile, README.md e as pastas app, styles, tests e licenses. Inclua também .gitignore e .dockerignore. Não envie o arquivo ZIP.
+5. Revise a lista e clique em “Commit changes”. Se estiver usando o repositório atual, confira se a branch de destino é portfolio-fastapi antes de confirmar.
+
+PUBLICAÇÃO
+
+Para publicar a versão estática em um repositório novo, abra Settings, Pages, selecione “Deploy from a branch” e escolha a branch do envio e a pasta / (root). O GitHub Pages serve o index.html sem executar Python.
+
+Para servir a aplicação completa em FastAPI, consulte o README.md e use uma hospedagem compatível com Docker ou Python. Os dados ficam em app/content.py. A prévia index.html é uma cópia independente e não se atualiza automaticamente quando o código Python muda.
