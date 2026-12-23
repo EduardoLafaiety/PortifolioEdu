@@ -568,6 +568,35 @@ h3 {
   font-weight: 600;
   margin: 0.45rem 0 1.1rem;
 }
+.credentials {
+  margin-top: 2.5rem;
+}
+.credential-list {
+  margin-top: 1rem;
+}
+.credential {
+  border-top: 1px solid var(--border);
+  padding-block: 1.15rem;
+}
+.credential h4 {
+  color: var(--text);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.credential .tags {
+  margin-top: 0.65rem;
+}
+.credential-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+  color: var(--mark);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
 .bullets {
   list-style: disc;
   padding-left: 1.25rem;

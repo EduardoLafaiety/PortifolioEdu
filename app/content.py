@@ -111,6 +111,23 @@ def content(lang: str) -> dict:
             "course": tr("Análise e Desenvolvimento de Sistemas", "Systems Analysis and Development"),
             "level": tr("Graduação tecnológica", "Technology degree"),
         },
+        "credentials": [
+            {
+                "title": "Claude Academy: Claude 101",
+                "issuer": "Anthropic",
+                "issued": "2026-12",
+                "date": tr("dezembro de 2026", "December 2026"),
+                "skills": [tr("Claude da Anthropic", "Anthropic Claude")],
+                "url": "https://academy.claude.com/verify/f0780a1e4da2fa26d7556314e2b31c8f",
+            },
+            {
+                "title": tr("Formação Backend Java", "Java Back-end Training"),
+                "issuer": "Alura",
+                "issued": "2026-01",
+                "date": tr("janeiro de 2026", "January 2026"),
+                "skills": ["Java", "Spring Framework"],
+            },
+        ],
         "contact": tr("Estou aberto a novos desafios, oportunidades e conexões nas áreas de engenharia de software, desenvolvimento back-end e inteligência artificial.",
                       "I’m open to new challenges, opportunities and connections in software engineering, back-end development and artificial intelligence."),
     }

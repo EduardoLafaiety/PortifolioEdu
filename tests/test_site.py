@@ -42,6 +42,14 @@ def test_page(path, language, role):
         "Basketball Practice"
     ]
     assert "UNIP" in doc.select_one("#view #formacao").text
+    credentials = doc.select("#view #formacao .credential")
+    assert [entry.select_one("time")["datetime"] for entry in credentials] == [
+        "2026-12", "2026-01"
+    ]
+    assert credentials[0].select_one(".credential-link")["href"].startswith(
+        "https://academy.claude.com/verify/"
+    )
+    assert "Alura" in credentials[1].get_text()
     assert "ColAI" in doc.select_one("#view .initiative").text
 
 

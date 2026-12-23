@@ -145,6 +145,23 @@
     <div>
       <div class="eyebrow">{{ icon('graduation-cap') }}{{ p.education.level }}</div>
       <h3>{{ p.education.course }}</h3><p class="subtitle">{{ p.education.school }}</p>
+      <div class="credentials">
+        <h3>{{ t('Licenças e certificações', 'Licenses and certifications') }}</h3>
+        <ul class="credential-list">
+          {% for credential in p.credentials %}
+          <li class="credential">
+            <h4>{{ credential.title }}</h4>
+            <p class="date">{{ credential.issuer }} · <time datetime="{{ credential.issued }}">{{ credential.date }}</time></p>
+            {{ tags(credential.skills) }}
+            {% if credential.url %}
+            <a class="credential-link" href="{{ credential.url }}" target="_blank" rel="noopener noreferrer">
+              {{ t('Ver credencial', 'View credential') }}{{ icon('external-link') }}
+            </a>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
     </div>
   </section>
   <section class="section wrap split" id="contato" aria-labelledby="contato-title">
