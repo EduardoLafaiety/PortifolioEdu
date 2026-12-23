@@ -94,23 +94,6 @@ def content(lang: str) -> dict:
                     ("rotina", tr("Planejamento da rotina semanal", "Weekly training schedule")),
                 ],
             },
-            {
-                "name": "FinTrack", "site": "https://eduardolafaiety.github.io/FinTrack/",
-                "repo": GITHUB + "/FinTrack", "status": tr("Código público", "Public repository"),
-                "summary": tr("Aplicação de gestão financeira pessoal para registrar receitas, despesas e transferências e acompanhar o saldo do mês.",
-                              "A personal finance app for recording income, expenses and transfers and tracking the monthly balance."),
-                "features": [
-                    tr("Painel com saldo diário e extrato filtrado por data.", "Daily balance chart and date-filtered transactions."),
-                    tr("Controle de orçamentos e lançamentos recorrentes.", "Budgets and recurring transactions."),
-                    tr("Demonstração interativa sem conexão bancária.", "Interactive demo with no bank connection."),
-                ],
-                "stack": ["Python", "FastAPI", "PostgreSQL", "React", "TypeScript", "Three.js"],
-                "images": [
-                    ("painel", tr("Painel da demonstração do FinTrack", "FinTrack demo dashboard")),
-                    ("relatorios", tr("Relatórios de saldo, receitas e despesas", "Balance, income and expense reports")),
-                    ("apresentacao", tr("Apresentação do FinTrack", "FinTrack landing page")),
-                ],
-            },
         ],
         "education": {
             "school": "Universidade Paulista — UNIP",

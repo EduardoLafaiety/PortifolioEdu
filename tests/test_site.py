@@ -32,7 +32,9 @@ def test_page(path, language, role):
         assert doc.select_one("#view " + link["href"])
     for contact in [GITHUB, LINKEDIN, "mailto:" + EMAIL]:
         assert doc.select_one(f'#view #contato a[href="{contact}"]')
-    assert len(doc.select("#view .project")) == 2
+    assert [heading.get_text(strip=True) for heading in doc.select("#view .project h3")] == [
+        "Basketball Practice"
+    ]
     assert "UNIP" in doc.select_one("#view #formacao").text
     assert "ColAI" in doc.select_one("#view .initiative").text
 
