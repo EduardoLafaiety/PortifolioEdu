@@ -615,6 +615,17 @@ h3 {
   width: 1.7rem;
   height: 1.7rem;
 }
+.skill .tags li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding-inline: 0.55em;
+}
+.skill .tags .icon {
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+}
 .project {
   grid-template-columns: 1.14fr 1fr;
   gap: 6%;

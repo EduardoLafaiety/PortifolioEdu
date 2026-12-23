@@ -67,13 +67,24 @@ def content(lang: str) -> dict:
                        "I joined ColAI to learn how to apply artificial intelligence to the development of technology products."),
         },
         "skills": [
-            ("server", "Back-end", ["Python", "FastAPI", "Django", "Node.js", "Java", "Spring Boot", "APIs REST" if lang == "pt" else "REST APIs"]),
-            ("database", tr("Banco de dados", "Databases"), ["PostgreSQL", "SQL Server", "SQL", tr("Modelagem de dados", "Data modeling")]),
+            ("server", "Back-end", [
+                ("python", "Python"), ("fastapi", "FastAPI"), ("django", "Django"),
+                ("nodedotjs", "Node.js"), ("java", "Java"), ("springboot", "Spring Boot"),
+                ("plug", tr("APIs REST", "REST APIs")),
+            ]),
+            ("database", tr("Banco de dados", "Databases"), [
+                ("postgresql", "PostgreSQL"), ("sqlserver", "SQL Server"),
+                ("table-2", "SQL"), ("workflow", tr("Modelagem de dados", "Data modeling")),
+            ]),
             ("brain-circuit", tr("Inteligência Artificial", "Artificial Intelligence"),
-             [tr("IA generativa", "Generative AI"), "LLMs", "RAG", tr("Agentes de IA", "AI agents")]),
-            ("panels-top-left", "Front-end", ["HTML5", "CSS3", "Tailwind CSS"]),
+             [("sparkles", tr("IA generativa", "Generative AI")), ("messages-square", "LLMs"),
+              ("scan-search", "RAG"), ("bot", tr("Agentes de IA", "AI agents"))]),
+            ("panels-top-left", "Front-end", [
+                ("html5", "HTML5"), ("css3", "CSS3"), ("tailwindcss", "Tailwind CSS"),
+            ]),
             ("terminal", tr("DevOps e ferramentas", "DevOps & tools"),
-             ["Docker", "Git", "GitHub", "Google Cloud", tr("Testes automatizados", "Automated testing")]),
+             [("docker", "Docker"), ("git", "Git"), ("github", "GitHub"),
+              ("googlecloud", "Google Cloud"), ("list-checks", tr("Testes automatizados", "Automated testing"))]),
         ],
         "projects": [
             {

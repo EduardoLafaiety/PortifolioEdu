@@ -94,4 +94,4 @@ As preferências ficam no armazenamento local do navegador. O projeto dispensa b
 - O [currículo público](https://github.com/EduardoLafaiety/Portifolio/blob/main/assets/eduardo-lopes.pdf) documenta o cargo, o período e as atividades na Djali. O acesso ao [LinkedIn](https://www.linkedin.com/in/eduardolafaietylopes/) exigiu autenticação.
 - A galeria do [Basketball Practice](https://basketballpractice.com.br/) usa as [capturas publicadas pelo autor](https://github.com/EduardoLafaiety/Portifolio/tree/main/assets/projects).
 - A estrutura de interação tem como referência o [portfólio de Yasmin Inturn](https://yasminii.netlify.app/#/). A paleta parte da identidade do Basketball Practice.
-- As licenças de Manrope, JetBrains Mono, Lucide e Simple Icons estão em `licenses/`. As marcas exibidas pertencem aos respectivos titulares.
+- As licenças de Manrope, JetBrains Mono, Lucide, Simple Icons e Devicon estão em `licenses/`. As marcas exibidas pertencem aos respectivos titulares.

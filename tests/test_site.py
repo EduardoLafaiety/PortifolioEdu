@@ -26,6 +26,12 @@ def test_page(path, language, role):
     assert doc.select_one('meta[property="og:image"]')["content"].endswith("share.png")
     assert doc.select_one('link[rel="canonical"]')["href"].endswith(path)
     assert doc.select_one("#view h1").text.startswith("Eduardo Lopes")
+    skill_tags = doc.select("#view #habilidades .tags li")
+    assert skill_tags
+    for tag in skill_tags:
+        assert tag.get_text(strip=True)
+        icon = tag.select_one('svg[aria-hidden="true"] use')
+        assert icon and doc.select_one(f'symbol[id="{icon["href"][1:]}"]')
     links = doc.select("#view nav a")
     assert len(links) == 7
     for link in links:

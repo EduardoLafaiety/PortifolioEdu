@@ -8,8 +8,12 @@
   </g></svg>
 </a>
 {% endmacro %}
-{% macro tags(items) %}
-<ul class="tags flex flex-wrap gap-2">{% for item in items %}<li>{{ item }}</li>{% endfor %}</ul>
+{% macro tags(items, with_icons=false) %}
+<ul class="tags flex flex-wrap gap-2">
+  {%- for item in items %}
+    <li>{% if with_icons %}{{ icon(item[0]) }}{{ item[1] }}{% else %}{{ item }}{% endif %}</li>
+  {%- endfor %}
+</ul>
 {% endmacro %}
 {% macro socials(p) %}
 <div class="socials flex flex-wrap items-center gap-7">
@@ -101,7 +105,7 @@
         <div class="flex gap-4 items-center">{{ icon(id) }}
           <div><h3>{{ name }}</h3>{% if id=='brain-circuit' %}<p>{{ t('Em estudo e desenvolvimento','Ongoing study and practice') }}</p>{% endif %}</div>
         </div>
-        {{ tags(items) }}
+        {{ tags(items, with_icons=true) }}
       </article>
       {% endfor %}
     </div>
