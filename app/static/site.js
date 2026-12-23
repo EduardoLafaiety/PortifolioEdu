@@ -36,10 +36,12 @@ function switchLanguage(lang, focusSelector) {
   document.title = header.title;
   $("[name=description]").content = header.description;
   if (["http:", "https:"].includes(location.protocol)) {
+    const { sitePath, englishSuffix } = document.documentElement.dataset;
+    const path = (sitePath || "") + (lang === "en" ? englishSuffix || "/en" : "/");
     history.replaceState(
       null,
       "",
-      (lang === "en" ? "/en" : "/") + location.search + location.hash,
+      path + location.search + location.hash,
     );
   }
   syncControls();

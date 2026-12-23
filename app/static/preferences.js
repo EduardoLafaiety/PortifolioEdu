@@ -13,7 +13,7 @@ const preferences = (() => {
     theme: saved.theme === "light" ? "light" : "dark",
     color: /^#[0-9a-f]{6}$/i.test(saved.color) ? saved.color : initial,
     language:
-      location.pathname === "/en"
+      root.lang === "en"
         ? "en"
         : saved.language === "en"
           ? "en"

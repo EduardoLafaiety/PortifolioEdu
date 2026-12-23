@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="{{ 'pt-BR' if p.lang == 'pt' else 'en' }}" data-default="{{ accent }}">
+<html lang="{{ 'pt-BR' if p.lang == 'pt' else 'en' }}" data-default="{{ accent }}"
+      data-site-path="{{ site_path }}" data-english-suffix="{{ english_suffix | default('/en') }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,10 +8,11 @@
   <meta name="description" content="{{ p.intro }}">
   <meta name="author" content="{{ p.name }}">
   <meta name="theme-color" content="#000000">
-  {% set url = base + ('/' if p.lang == 'pt' else '/en') %}
+  {% set english_url = base + (english_suffix | default('/en')) %}
+  {% set url = base + '/' if p.lang == 'pt' else english_url %}
   <link rel="canonical" href="{{ url }}">
   <link rel="alternate" hreflang="pt-BR" href="{{ base }}/">
-  <link rel="alternate" hreflang="en" href="{{ base }}/en">
+  <link rel="alternate" hreflang="en" href="{{ english_url }}">
   <link rel="alternate" hreflang="x-default" href="{{ base }}/">
   <meta property="og:title" content="{{ p.name }} | {{ p.role }}">
   <meta property="og:description" content="{{ p.intro }}">
@@ -22,14 +24,14 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{{ p.name }} | Software & AI Engineer">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/static/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/static/site.css">
+  <link rel="icon" href="{{ site_path }}/static/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="{{ site_path }}/static/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ site_path }}/static/site.css">
   <script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"Person",
     "name":p.name,"url":url,"image":base+"/static/images/eduardo.png",
     "jobTitle":p.role,"sameAs":[p.github,p.linkedin]}|tojson }}</script>
-  <script src="/static/preferences.js"></script>
-  <script defer src="/static/site.js"></script>
+  <script src="{{ site_path }}/static/preferences.js"></script>
+  <script defer src="{{ site_path }}/static/site.js"></script>
 </head>
 <body>
 {% include "icons.html" %}

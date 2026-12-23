@@ -52,7 +52,7 @@
         <div class="intro">
           <div class="profile flex items-center gap-5">
             <button class="portrait" data-view aria-label="{{ t('Ampliar foto de Eduardo','Enlarge Eduardo’s photo') }}">
-              <img src="/static/images/eduardo.png" width="800" height="800" alt="{{ p.name }}" fetchpriority="high">
+              <img src="{{ site_path }}/static/images/eduardo.png" width="800" height="800" alt="{{ p.name }}" fetchpriority="high">
             </button>
             <span class="availability flex items-center gap-2.5"><i></i>{{ p.open }}</span>
           </div>
@@ -113,7 +113,7 @@
       <figure data-gallery aria-label="{{ project.name }}">
         <button data-view aria-label="{{ t('Ampliar imagem','Enlarge image') }} · {{ project.name }}">
           {% for file, title in project.images %}
-          <img src="/static/images/{{ file }}.webp" alt="{{ title }}" loading="lazy" {% if not loop.first %}hidden{% endif %}>
+          <img src="{{ site_path }}/static/images/{{ file }}.webp" alt="{{ title }}" loading="lazy" {% if not loop.first %}hidden{% endif %}>
           {% endfor %}
           {{ icon('zoom-in') }}
         </button>

@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: portifolioedu
+    runtime: static
+    branch: main
+    buildCommand: python -m pip install -r requirements.txt && python -m app.export_static
+    staticPublishPath: ./dist
+    envVars:
+      - key: SKIP_INSTALL_DEPS
+        value: "true"

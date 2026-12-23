@@ -73,6 +73,14 @@ Inclua o arquivo atualizado `app/static/site.css` na publicação. O Dockerfile 
 
 ## Publicação
 
+O [GitHub Pages](https://eduardolafaiety.github.io/PortifolioEdu/) publica a versão estática a cada atualização da branch `main`. Use **GitHub Actions** como fonte em **Settings → Pages**.
+
+O arquivo `render.yaml` define um **Static Site** gratuito no Render. Para ativá-lo, conecte este repositório em **New → Blueprint**. A publicação usa a branch `main`, gera os arquivos com `python -m app.export_static` e serve o diretório `dist`.
+
+Os dois serviços geram as páginas em português e inglês a partir dos mesmos templates. Para gerar uma cópia estática local, execute `python -m app.export_static --base-url http://localhost:8000` e sirva `dist` com `python -m http.server 8000 --directory dist`.
+
+### Publicação com FastAPI
+
 1. Hospede o projeto em um serviço com suporte a contêineres Linux ou Python ASGI. Use a raiz do projeto como contexto da imagem.
 2. Defina `SITE_URL` com a origem pública completa em HTTPS, sem barra final. Esse valor gera links canônicos, referências de idioma, a URL da imagem de compartilhamento e o sitemap. Em desenvolvimento, a aplicação usa a origem da requisição.
 3. O contêiner escuta em `PORT`, com valor padrão 8000. Se o serviço executar o aplicativo Python diretamente, use `python -m uvicorn app.main:app --host 0.0.0.0 --port 8000` e ajuste a porta ao serviço.

@@ -2,13 +2,13 @@
 @source "../app/templates";
 @font-face {
   font-family: Manrope;
-  src: url("/static/fonts/manrope.woff2") format("woff2");
+  src: url("./fonts/manrope.woff2") format("woff2");
   font-weight: 200 800;
   font-display: swap;
 }
 @font-face {
   font-family: "JetBrains Mono";
-  src: url("/static/fonts/jetbrains-mono.woff2") format("woff2");
+  src: url("./fonts/jetbrains-mono.woff2") format("woff2");
   font-weight: 100 800;
   font-display: swap;
 }
@@ -219,7 +219,7 @@ input[type="color"] {
     color-mix(in srgb, var(--accent) 50%, transparent) 27%,
     var(--accent) 53%
   );
-  mask: url("/static/images/mesh.png") center/100% 100% no-repeat;
+  mask: url("./images/mesh.png") center/100% 100% no-repeat;
   animation: breathe 4.5s ease-in-out both;
 }
 @keyframes breathe {
