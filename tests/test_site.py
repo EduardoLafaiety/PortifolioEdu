@@ -1,5 +1,6 @@
 import ast
 import json
+import struct
 from xml.etree import ElementTree
 
 import pytest
@@ -26,7 +27,15 @@ def test_page(path, language, role):
     assert doc.html["lang"] == language
     assert role in doc.title.text
     assert doc.select_one('meta[name="description"]')["content"]
-    assert doc.select_one('meta[property="og:image"]')["content"].endswith("share.png")
+    share_image = doc.select_one('meta[property="og:image"]')["content"]
+    assert share_image.endswith("/static/images/share-portfolio.png")
+    assert doc.select_one('meta[name="twitter:image"]')["content"] == share_image
+    image = client.get("/static/images/share-portfolio.png")
+    assert image.status_code == 200
+    assert image.headers["content-type"] == "image/png"
+    dimensions = tuple(int(doc.select_one(f'meta[property="og:image:{axis}"]')["content"])
+                       for axis in ("width", "height"))
+    assert struct.unpack(">II", image.content[16:24]) == dimensions
     assert doc.select_one('link[rel="canonical"]')["href"].endswith(path)
     assert doc.select_one("#view h1").text.startswith("Eduardo Lopes")
     skill_tags = doc.select("#view #habilidades .tags li")
@@ -76,7 +85,7 @@ def test_local_assets():
     doc = BeautifulSoup(client.get("/").text, "html.parser")
     paths = {node["src"] for node in doc.select("[src]")}
     paths.update(node["href"] for node in doc.select('link[href^="/static/"]'))
-    paths.update(["/static/images/share.png", "/static/images/mesh.png",
+    paths.update(["/static/images/share-portfolio.png", "/static/images/mesh.png",
                   "/static/fonts/jetbrains-mono.woff2"])
     for path in paths:
         result = client.get(path)

@@ -60,7 +60,7 @@ Para validar as interações, altere a cor, o tema do editor e o idioma e recarr
 | `app/static/images/` | Foto original, composição de compartilhamento, trama de pontos e imagens dos projetos |
 | `styles/site.css` | Estilos de origem do Tailwind CSS |
 
-Cada item de galeria em `content.py` associa o nome de um arquivo WebP sem a extensão ao texto alternativo nos dois idiomas. A foto original está em `eduardo.png`. O recorte circular é feito no CSS. Para mudar o cartão de compartilhamento, substitua `share.png` por uma imagem de 1200 × 630 pixels.
+Cada item de galeria em `content.py` associa o nome de um arquivo WebP sem a extensão ao texto alternativo nos dois idiomas. A foto original está em `eduardo.png`. O recorte circular é feito no CSS. Para mudar o cartão de compartilhamento, substitua `share-portfolio.png` e atualize suas dimensões nos metadados de `app/templates/index.html`. A capa atual tem 1732 × 908 pixels.
 
 Para editar os estilos ou adicionar classes Tailwind aos templates, use Node.js 22 ou superior e execute na raiz do projeto.
 
@@ -84,7 +84,7 @@ Os dois serviços geram as páginas em português, inglês e espanhol a partir d
 1. Hospede o projeto em um serviço com suporte a contêineres Linux ou Python ASGI. Use a raiz do projeto como contexto da imagem.
 2. Defina `SITE_URL` com a origem pública completa em HTTPS, sem barra final. Esse valor gera links canônicos, referências de idioma, a URL da imagem de compartilhamento e o sitemap. Em desenvolvimento, a aplicação usa a origem da requisição.
 3. O contêiner escuta em `PORT`, com valor padrão 8000. Se o serviço executar o aplicativo Python diretamente, use `python -m uvicorn app.main:app --host 0.0.0.0 --port 8000` e ajuste a porta ao serviço.
-4. Configure a verificação de saúde em `/health`. Confira `/`, `/en`, `/es`, `/robots.txt`, `/sitemap.xml` e `/static/images/share.png` no domínio publicado.
+4. Configure a verificação de saúde em `/health`. Confira `/`, `/en`, `/es`, `/robots.txt`, `/sitemap.xml` e `/static/images/share-portfolio.png` no domínio publicado.
 
 As preferências ficam no armazenamento local do navegador. O projeto dispensa banco de dados, tokens e serviços externos de análise.
 
