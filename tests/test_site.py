@@ -1,4 +1,5 @@
 import ast
+import json
 from xml.etree import ElementTree
 
 import pytest
@@ -6,6 +7,7 @@ from bs4 import BeautifulSoup
 from fastapi.testclient import TestClient
 
 from app.content import EMAIL, GITHUB, LINKEDIN
+from app.export_static import PAGE_PATHS, export_site
 from app.main import app
 
 client = TestClient(app)
@@ -14,6 +16,7 @@ client = TestClient(app)
 @pytest.mark.parametrize("path,language,role", [
     ("/", "pt-BR", "Engenheiro de Software & Inteligência Artificial"),
     ("/en", "en", "Software & Artificial Intelligence Engineer"),
+    ("/es", "es", "Ingeniero de Software e Inteligencia Artificial"),
 ])
 def test_page(path, language, role):
     response = client.get(path)
@@ -46,22 +49,27 @@ def test_page(path, language, role):
     assert [entry.select_one("time")["datetime"] for entry in credentials] == [
         "2026-12", "2026-01"
     ]
-    assert credentials[0].select_one(".credential-link")["href"].startswith(
-        "https://academy.claude.com/verify/"
-    )
+    assert not doc.select("#view #formacao .credential a")
     assert "Alura" in credentials[1].get_text()
     assert "ColAI" in doc.select_one("#view .initiative").text
+    assert [option["value"] for option in doc.select("#view header select option")] == ["pt", "en", "es"]
+    assert len(doc.select("template[data-translation]")) == 2
 
 
-def test_editor_is_python():
-    doc = BeautifulSoup(client.get("/").text, "html.parser")
+@pytest.mark.parametrize("path,language,rgb", [
+    ("/", "português", "desligado"),
+    ("/en", "english", "off"),
+    ("/es", "español", "apagado"),
+])
+def test_editor_is_python(path, language, rgb):
+    doc = BeautifulSoup(client.get(path).text, "html.parser")
     editor = doc.select_one("#view .editor")
     for select in editor.select("select"):
         select.decompose()
     code = "\n".join(line.get_text().strip() for line in editor.select(".line"))
     data = ast.literal_eval(ast.parse(code).body[0].value)
     assert data == dict(name="Eduardo Lopes", role="Software & AI Engineer",
-                        language="português", color="#ff762c", theme="dark")
+                        language=language, color="#ff762c", theme="dracula", rgb=rgb)
 
 
 def test_local_assets():
@@ -82,7 +90,23 @@ def test_discovery():
     sitemap = client.get("/sitemap.xml")
     assert sitemap.headers["content-type"].startswith("application/xml")
     root = ElementTree.fromstring(sitemap.content)
-    assert len(root.findall("{*}url")) == 2
+    assert len(root.findall("{*}url")) == 3
+
+
+def test_static_language_routes(tmp_path):
+    base = "https://example.com/PortifolioEdu"
+    export_site(base, tmp_path)
+    expected_links = {"pt-BR": base + "/", "en": base + "/en/", "es": base + "/es/"}
+    for lang, path in PAGE_PATHS.items():
+        page = tmp_path / path.strip("/") / "index.html"
+        doc = BeautifulSoup(page.read_text(encoding="utf-8"), "html.parser")
+        assert doc.select_one('link[rel="canonical"]')["href"] == base + path
+        assert json.loads(doc.html["data-page-paths"]) == PAGE_PATHS
+        assert doc.html["data-site-path"] == "/PortifolioEdu"
+        for locale, url in expected_links.items():
+            assert doc.select_one(f'link[hreflang="{locale}"]')["href"] == url
+        alternatives = {template["data-translation"] for template in doc.select("template[data-translation]")}
+        assert alternatives == set(PAGE_PATHS) - {lang}
 
 
 def test_health_and_not_found():

@@ -1,29 +1,32 @@
-"""Conteúdo do portfólio. Os pares de texto seguem a ordem PT, EN."""
+"""Conteúdo do portfólio em português, inglês e espanhol."""
+
+from .translations import SPANISH
 
 NAME = "Eduardo Lopes"
 EMAIL = "deveducontato@gmail.com"
 GITHUB = "https://github.com/EduardoLafaiety"
 LINKEDIN = "https://www.linkedin.com/in/eduardolafaietylopes/"
 ACCENT = "#ff762c"
-TECH = [
-    ("python", "Python"), ("fastapi", "FastAPI"), ("django", "Django"),
-    ("postgresql", "PostgreSQL"), ("docker", "Docker"), ("git", "Git"),
-    ("googlecloud", "Google Cloud"), ("nodedotjs", "Node.js"),
-]
+LANGUAGES = {"pt": "pt-BR", "en": "en", "es": "es"}
 
 
 def content(lang: str) -> dict:
     def tr(pt, en):
-        return pt if lang == "pt" else en
+        if lang == "pt":
+            return pt
+        if lang == "es":
+            return SPANISH.get(en, en)
+        return en
 
-    return {
+    portfolio = {
         "lang": lang,
+        "locale": LANGUAGES[lang],
+        "translations": SPANISH,
         "name": NAME,
         "email": EMAIL,
         "github": GITHUB,
         "linkedin": LINKEDIN,
         "socials": [("github", "GitHub", GITHUB), ("linkedin", "LinkedIn", LINKEDIN)],
-        "tech": TECH,
         "nav": {
             "inicio": tr("Início", "Home"), "sobre": tr("Sobre", "About"),
             "experiencia": tr("Experiência", "Experience"),
@@ -32,9 +35,8 @@ def content(lang: str) -> dict:
         },
         "role": tr("Engenheiro de Software & Inteligência Artificial",
                    "Software & Artificial Intelligence Engineer"),
-        "intro": tr("Desenvolvo APIs, sistemas back-end e soluções de inteligência artificial, conectando engenharia de software, dados e tecnologia.",
-                    "I build APIs, back-end systems and AI solutions that bring together software engineering, data and technology."),
-        "open": tr("Aberto a novos desafios", "Open to new challenges"),
+        "intro": tr("Desenvolvo APIs e sistemas back-end com Python, com foco na integração de inteligência artificial em produtos digitais. Exploro LLMs, RAG e agentes de IA para automatizar tarefas e conectar aplicações a bases de conhecimento.",
+                    "I build APIs and back-end systems with Python, focusing on integrating artificial intelligence into digital products. I explore LLMs, RAG and AI agents to automate tasks and connect applications to knowledge bases."),
         "about": [
             tr("Atuo com engenharia de software aplicada à inteligência artificial. Desenvolvo APIs e trabalho com modelagem de dados utilizando Python, FastAPI e SQL Server. Também utilizo Git, GitHub, Docker e testes automatizados no desenvolvimento dos meus projetos.",
                "I work at the intersection of software engineering and AI. I develop APIs and model data using Python, FastAPI and SQL Server. I also use Git, GitHub, Docker and automated tests in my projects."),
@@ -52,44 +54,102 @@ def content(lang: str) -> dict:
             "role": tr("Desenvolvedor de software freelancer", "Freelance software developer"),
             "period": tr("Out – Dez 2026", "Oct – Dec 2026"),
             "points": [
-                tr("Fiz parte da primeira equipe de desenvolvimento da plataforma de mentoria e colaborei na evolução do produto.",
-                   "I was part of the mentoring platform’s first development team and helped shape the product."),
-                tr("Desenvolvi funcionalidades com Python e Django e criei interfaces com HTML, CSS e Tailwind CSS.",
-                   "I built features with Python and Django and created interfaces with HTML, CSS and Tailwind CSS."),
-                tr("Trabalhei com serviços do Google Cloud e usei Git e GitHub para versionar o código.",
-                   "I worked with Google Cloud services and used Git and GitHub for version control."),
+                tr("Integrei a primeira equipe de desenvolvimento da Djali Mentoria, participando da construção da plataforma e da evolução de suas funcionalidades para apoiar a experiência de mentoria.",
+                   "I joined Djali Mentoria’s first development team, contributing to the platform and the evolution of features supporting the mentoring experience."),
+                tr("Desenvolvi funcionalidades de back-end com Python e Django, conectando as regras da aplicação às necessidades do produto e à experiência dos usuários.",
+                   "I developed back-end features with Python and Django, connecting application logic to product needs and the user experience."),
+                tr("Criei interfaces com HTML, CSS e Tailwind CSS, trabalhando na apresentação das informações e na integração entre as telas e as funcionalidades da plataforma.",
+                   "I built interfaces with HTML, CSS and Tailwind CSS, working on information presentation and connecting screens to platform features."),
+                tr("Trabalhei com serviços do Google Cloud e utilizei Git e GitHub no versionamento do código e na colaboração com a equipe ao longo do desenvolvimento.",
+                   "I worked with Google Cloud services and used Git and GitHub for version control and team collaboration throughout development."),
             ],
-            "stack": ["Python", "Django", "Google Cloud"],
+            "stack": ["Python", "Django", "HTML", "CSS", "Tailwind CSS", "Google Cloud", "Git", "GitHub"],
         },
         "initiative": {
             "title": "ColAI", "partners": "Gerando Falcões & Microsoft",
+            "stack": [
+                "Microsoft 365", "PowerPoint", "Power BI", "Microsoft Fabric", "Word", "Excel",
+                "Minecraft Education", tr("Inteligência Artificial", "Artificial Intelligence"),
+                tr("Desenvolvimento De Produtos", "Product Development"),
+                tr("Metodologia Ágil", "Agile Methodology"),
+            ],
             "text": tr("Participei do ColAI para aprender a aplicar inteligência artificial no desenvolvimento de produtos tecnológicos.",
                        "I joined ColAI to learn how to apply artificial intelligence to the development of technology products."),
+            "points": [
+                tr("Aprendi a utilizar ferramentas do ecossistema Microsoft, incluindo Microsoft 365, PowerPoint, Power BI, Microsoft Fabric, Word e Excel, em atividades voltadas ao desenvolvimento de produtos.",
+                   "I learned to use Microsoft tools, including Microsoft 365, PowerPoint, Power BI, Microsoft Fabric, Word and Excel, in product development activities."),
+                tr("Explorei o Minecraft Education como recurso de aprendizagem, colaboração e desenvolvimento de produtos.",
+                   "I explored Minecraft Education as a resource for learning, collaboration and product development."),
+                tr("Aprendi sobre metodologia ágil aplicada ao desenvolvimento de produtos, com foco em planejamento, colaboração e evolução das soluções.",
+                   "I learned about agile methodology applied to product development, focusing on planning, collaboration and improving solutions."),
+                tr("Explorei a aplicação da IA em soluções tecnológicas, relacionando o aprendizado técnico à identificação de problemas e possibilidades de uso em produtos.",
+                   "I explored AI applications in technology solutions, connecting technical learning to identifying problems and opportunities for product use."),
+                tr("Essa experiência integra minha trajetória de estudos em IA generativa, hoje direcionada à integração de LLMs, RAG e agentes em aplicações de software.",
+                   "This experience is part of my learning path in generative AI, now focused on integrating LLMs, RAG and agents into software applications."),
+            ],
         },
         "skills": [
-            ("server", "Back-end", [
-                ("python", "Python"), ("fastapi", "FastAPI"), ("django", "Django"),
-                ("nodedotjs", "Node.js"), ("java", "Java"), ("springboot", "Spring Boot"),
-                ("plug", tr("APIs REST", "REST APIs")),
+            ("python", tr("Python e ambiente", "Python & environment"), [
+                ("python", "Python"), ("terminal", "pip"), ("code-xml", "VS Code"),
+                ("terminal", "Conda"), ("layers", "Poetry"), ("folder-open", "pathlib"),
+                ("terminal", "uv"), ("code-xml", "Live Share"),
+                ("layers", "python-dotenv"), ("terminal", "venv"),
             ]),
-            ("database", tr("Banco de dados", "Databases"), [
-                ("postgresql", "PostgreSQL"), ("sqlserver", "SQL Server"),
-                ("table-2", "SQL"), ("workflow", tr("Modelagem de dados", "Data modeling")),
+            ("server", tr("Engenharia de software", "Software engineering"), [
+                ("fastapi", "FastAPI"), ("django", "Django"), ("plug", tr("APIs REST", "REST APIs")),
+                ("git", "Git"), ("github", "GitHub"), ("list-checks", "pytest"),
+                ("list-checks", "Ruff"), ("code-xml", "Pydantic"), ("server", "Uvicorn"),
+                ("plug", "OpenAPI"), ("plug", "Swagger"), ("plug", "OAuth"),
+                ("code-xml", "JSON"), ("code-xml", "Markdown"), ("globe", "HTTP / HTTPS"),
+                ("database", "SQLAlchemy"), ("plug", "JWT"), ("plug", "HTTPX"),
+                ("database", "Alembic"), ("nodedotjs", "Node.js"), ("java", "Java"),
+                ("springboot", "Spring Boot"),
             ]),
-            ("brain-circuit", tr("Inteligência Artificial", "Artificial Intelligence"),
-             [("sparkles", tr("IA generativa", "Generative AI")), ("messages-square", "LLMs"),
-              ("scan-search", "RAG"), ("bot", tr("Agentes de IA", "AI agents"))]),
+            ("database", tr("Bancos de dados e engenharia de dados", "Databases & data engineering"), [
+                ("table-2", "SQL"), ("database", "SQLite"), ("postgresql", "PostgreSQL"),
+                ("sqlserver", "SQL Server"), ("database", "MongoDB"), ("database", "DuckDB"),
+                ("sparkles", "Apache Spark"), ("sparkles", "PySpark"),
+                ("workflow", "Apache Airflow"), ("workflow", "Apache Kafka"),
+                ("workflow", "dbt"), ("layers", "Apache Parquet"), ("layers", "PyArrow"),
+                ("workflow", tr("Modelagem de dados", "Data modeling")),
+            ]),
+            ("table-2", tr("Análise e visualização de dados", "Data analysis & visualization"), [
+                ("code-xml", "Jupyter"), ("code-xml", "JupyterLab"), ("code-xml", "ipykernel"),
+                ("table-2", "NumPy"), ("table-2", "pandas"), ("table-2", "Polars"),
+                ("table-2", "SciPy"), ("table-2", "statsmodels"), ("table-2", "Matplotlib"),
+                ("table-2", "Seaborn"), ("table-2", "Plotly"), ("table-2", "Power BI"),
+            ]),
+            ("brain-circuit", tr("Machine learning e engenharia de IA", "Machine learning & AI engineering"), [
+                ("sparkles", tr("IA generativa", "Generative AI")), ("messages-square", "LLMs"),
+                ("scan-search", "RAG"), ("bot", tr("Agentes de IA", "AI agents")),
+                ("brain-circuit", "Scikit-learn"), ("brain-circuit", "PyTorch"),
+                ("sparkles", "Hugging Face"), ("brain-circuit", "Transformers"),
+                ("code-xml", "SentencePiece"), ("bot", "Ollama"),
+                ("python", tr("Cliente Python do Ollama", "Ollama Python client")),
+                ("panels-top-left", "Streamlit"), ("workflow", "LangChain"),
+                ("workflow", "LangGraph"), ("plug", "Model Context Protocol (MCP)"),
+            ]),
+            ("globe", tr("Infraestrutura e nuvem", "Infrastructure & cloud"), [
+                ("terminal", "Linux"), ("terminal", "Bash"), ("terminal", "PowerShell"),
+                ("layers", "Terraform"), ("globe", "Amazon Web Services (AWS)"),
+                ("terminal", "AWS SAM CLI"), ("database", "DynamoDB Local"),
+                ("list-checks", "Moto"), ("database", "SeaweedFS"), ("layers", "LocalStack"),
+                ("googlecloud", "Google Cloud"),
+            ]),
             ("panels-top-left", "Front-end", [
                 ("html5", "HTML5"), ("css3", "CSS3"), ("tailwindcss", "Tailwind CSS"),
             ]),
-            ("terminal", tr("DevOps e ferramentas", "DevOps & tools"),
-             [("docker", "Docker"), ("git", "Git"), ("github", "GitHub"),
-              ("googlecloud", "Google Cloud"), ("list-checks", tr("Testes automatizados", "Automated testing"))]),
+            ("terminal", tr("DevOps e MLOps", "DevOps & MLOps"), [
+                ("github", "GitHub Actions"), ("docker", "Docker"), ("docker", "Docker Compose"),
+                ("layers", "Kubernetes"), ("scan-search", "Prometheus"), ("table-2", "Grafana"),
+                ("workflow", "MLflow"), ("git", "DVC"), ("code-xml", "YAML"),
+                ("list-checks", tr("Testes automatizados", "Automated testing")),
+            ]),
         ],
         "projects": [
             {
                 "name": "Basketball Practice", "site": "https://basketballpractice.com.br/",
-                "status": tr("Em produção", "In production"),
+                "instagram": "https://www.instagram.com/thebasketballpractice/",
                 "summary": tr("Plataforma por assinatura para jogadores de basquete planejarem, executarem e registrarem seus treinos individuais.",
                               "A subscription platform for basketball players to plan, follow and log individual workouts."),
                 "features": [
@@ -115,6 +175,7 @@ def content(lang: str) -> dict:
             {
                 "title": "Claude Academy: Claude 101",
                 "issuer": "Anthropic",
+                "logo": "anthropic",
                 "issued": "2026-12",
                 "date": tr("dezembro de 2026", "December 2026"),
                 "skills": [tr("Claude da Anthropic", "Anthropic Claude")],
@@ -123,6 +184,7 @@ def content(lang: str) -> dict:
             {
                 "title": tr("Formação Backend Java", "Java Back-end Training"),
                 "issuer": "Alura",
+                "logo": "alura",
                 "issued": "2026-01",
                 "date": tr("janeiro de 2026", "January 2026"),
                 "skills": ["Java", "Spring Framework"],
@@ -131,3 +193,12 @@ def content(lang: str) -> dict:
         "contact": tr("Estou aberto a novos desafios, oportunidades e conexões nas áreas de engenharia de software, desenvolvimento back-end e inteligência artificial.",
                       "I’m open to new challenges, opportunities and connections in software engineering, back-end development and artificial intelligence."),
     }
+    # A faixa acompanha as habilidades e as ferramentas dos projetos.
+    technologies = {name: icon for _, _, items in portfolio["skills"] for icon, name in items}
+    project_icons = {"React": "code-xml", "TypeScript": "code-xml", "Express": "server",
+                     "Mercado Pago": "plug", "Spring Framework": "springboot"}
+    for item in portfolio["projects"] + portfolio["credentials"]:
+        for name in item.get("stack", item.get("skills", [])):
+            technologies.setdefault(name, project_icons.get(name, "sparkles"))
+    portfolio["tech"] = [(icon, name) for name, icon in technologies.items()]
+    return portfolio

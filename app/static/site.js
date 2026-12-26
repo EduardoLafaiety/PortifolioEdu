@@ -5,7 +5,6 @@ const all = (selector, parent = document) => [
   ...parent.querySelectorAll(selector),
 ];
 const view = $("#view");
-const translation = $("#translation");
 const viewer = $("#viewer");
 const { settings, update, initial } = preferences;
 let gallery = null;
@@ -14,30 +13,34 @@ let timer;
 function syncControls() {
   $("input[type=color]").value = settings.color;
   $("[data-value=color]").textContent = settings.color;
-  $("[data-value=theme]").textContent = settings.theme;
-  $("[data-setting=theme]").value = settings.theme;
-  $("[data-theme-toggle]").setAttribute(
-    "aria-pressed",
-    settings.theme === "light",
-  );
-  $("[data-reset]").hidden = settings.color === initial;
+  $("[data-value=theme]").textContent = settings.editorTheme;
+  $("[data-setting=editorTheme]").value = settings.editorTheme;
+  $("[data-theme-toggle]").setAttribute("aria-pressed", String(settings.theme === "dark"));
+  const rgbSelect = $("[data-setting=rgb]");
+  rgbSelect.value = settings.rgb ? "on" : "off";
+  $("[data-value=rgb]").textContent = rgbSelect.selectedOptions[0].textContent;
+  $("[data-reset]").hidden = settings.color === initial && settings.editorTheme === "dracula" && !settings.rgb;
+  for (const select of all("[data-setting=language]")) select.value = settings.language;
 }
 
 function switchLanguage(lang, focusSelector) {
-  if ($("header").dataset.lang === lang) return;
+  const previousLanguage = $("header").dataset.lang;
+  if (previousLanguage === lang) return;
+  const translation = $('template[data-translation="' + lang + '"]');
   const old = document.createDocumentFragment();
   const section = $(activeSection());
   const offset = section.getBoundingClientRect().top;
   old.append(...view.childNodes);
   view.append(translation.content);
   translation.content.append(old);
-  document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+  translation.dataset.translation = previousLanguage;
+  document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
   const header = $("header").dataset;
   document.title = header.title;
   $("[name=description]").content = header.description;
   if (["http:", "https:"].includes(location.protocol)) {
-    const { sitePath, englishSuffix } = document.documentElement.dataset;
-    const path = (sitePath || "") + (lang === "en" ? englishSuffix || "/en" : "/");
+    const { sitePath, pagePaths } = document.documentElement.dataset;
+    const path = (sitePath || "") + JSON.parse(pagePaths)[lang];
     history.replaceState(
       null,
       "",
@@ -115,7 +118,7 @@ async function copyValue(button) {
     button.focus({ preventScroll: true });
     if (!copied) {
       window.prompt(
-        settings.language === "pt" ? "Copie o texto" : "Copy text",
+        $("header").dataset.copyPrompt,
         content,
       );
       return;
@@ -165,6 +168,8 @@ document.addEventListener("click", (event) => {
   }
   if (el.matches("[data-reset]")) {
     update("color", initial);
+    update("editorTheme", "dracula");
+    update("rgb", false);
     syncControls();
     $("input[type=color]").focus();
   }
@@ -190,16 +195,12 @@ document.addEventListener("input", ({ target }) => {
 document.addEventListener("change", ({ target }) => {
   const key = target.dataset.setting;
   if (!key) return;
-  update(key, target.value);
+  update(key, key === "rgb" ? target.value === "on" : target.value);
   if (key === "language") {
     const focus = target.closest("header")
       ? "header select"
       : ".editor [data-setting=language]";
     switchLanguage(target.value, focus);
-    // Restaura os selects do idioma anterior para a próxima troca.
-    for (const select of all("[data-setting=language]", translation.content)) {
-      select.value = settings.language === "en" ? "pt" : "en";
-    }
   } else syncControls();
 });
 document.addEventListener("keydown", (event) => {

@@ -11,7 +11,7 @@
 {% macro tags(items, with_icons=false) %}
 <ul class="tags flex flex-wrap gap-2">
   {%- for item in items %}
-    <li>{% if with_icons %}{{ icon(item[0]) }}{{ item[1] }}{% else %}{{ item }}{% endif %}</li>
+    <li{% if with_icons %} data-icon="{{ item[0] }}"{% endif %}>{% if with_icons %}{{ icon(item[0]) }}{{ item[1] }}{% else %}{{ item }}{% endif %}</li>
   {%- endfor %}
 </ul>
 {% endmacro %}
@@ -20,14 +20,22 @@
   {% for id, label, url in p.socials %}<a href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ icon(id) }}{{ label }}</a>{% endfor %}
 </div>
 {% endmacro %}
+{% macro title_words(text) -%}
+  {%- for word in text.split() -%}
+    {{- ' ' if not loop.first -}}
+    {%- for part in word.split('-') -%}
+      {{- '-' if not loop.first -}}{{- part[:1]|upper -}}{{- part[1:] -}}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endmacro %}
 {% macro page(p) %}
-{% macro t(pt,en) -%}{{ pt if p.lang == 'pt' else en }}{%- endmacro %}
+{% macro t(pt,en) -%}{{ pt if p.lang == 'pt' else p.translations.get(en,en) if p.lang == 'es' else en }}{%- endmacro %}
 {% macro heading(id, title) %}
-<h2 id="{{ id }}-title">{{ title }}<span>.</span></h2>
+<h2 id="{{ id }}-title">{{ title_words(title) }}<span>.</span></h2>
 {% endmacro %}
 <a class="skip" href="#main">{{ t('Pular para o conteúdo','Skip to content') }}</a>
 <header data-lang="{{ p.lang }}" data-title="{{ p.name }} | {{ p.role }}" data-description="{{ p.intro }}"
-        data-copied="{{ t('Copiado!', 'Copied!') }}" data-close-label="{{ t('Fechar','Close') }}">
+        data-copied="{{ t('Copiado!', 'Copied!') }}" data-copy-prompt="{{ t('Copie o texto','Copy text') }}" data-close-label="{{ t('Fechar','Close') }}">
   <div class="wrap flex items-center justify-between">
     {{ logo(p) }}
     <nav id="navigation" aria-label="{{ t('Navegação principal','Main navigation') }}">
@@ -36,64 +44,75 @@
       {% endfor %}
     </nav>
     <div class="tools flex items-center">
-      <button data-theme-toggle class="icon-btn" aria-label="{{ t('Alternar tema','Toggle theme') }}">{{ icon('sun') }}{{ icon('moon') }}</button>
-      <span class="divider"></span>
-      <label class="locale flex items-center gap-2">{{ icon('globe') }}{{ p.lang|upper }}{{ icon('chevron-down') }}
+      <label class="locale" title="{{ t('Selecionar idioma','Choose language') }}">{{ icon('language-globe') }}
         <select aria-label="{{ t('Idioma do site', 'Site language') }}" data-setting="language">
           <option value="pt" lang="pt" {{ 'selected' if p.lang=='pt' }}>Português</option>
           <option value="en" lang="en" {{ 'selected' if p.lang=='en' }}>English</option>
+          <option value="es" lang="es" {{ 'selected' if p.lang=='es' }}>Español</option>
         </select>
       </label>
-      <button id="menu" class="icon-btn" aria-expanded="false" aria-label="Menu" aria-controls="navigation">{{ icon('menu') }}{{ icon('x') }}</button>
+      <button class="icon-btn theme-toggle" data-theme-toggle aria-label="{{ t('Alternar tema claro e escuro','Toggle light and dark theme') }}" aria-pressed="true" title="{{ t('Alternar tema claro e escuro','Toggle light and dark theme') }}">{{ icon('moon') }}{{ icon('sun') }}</button>
+      <button id="menu" class="icon-btn" aria-expanded="false" aria-label="{{ t('Menu','Menu') }}" aria-controls="navigation">{{ icon('menu') }}{{ icon('x') }}</button>
     </div>
   </div>
 </header>
 <main id="main">
   <section id="inicio" aria-labelledby="name">
     <div class="stage relative">
-      <div class="field" aria-hidden="true"><div class="wave"></div></div>
       <div class="wrap hero relative grid items-center">
         <div class="intro">
-          <div class="profile flex items-center gap-5">
-            <button class="portrait" data-view aria-label="{{ t('Ampliar foto de Eduardo','Enlarge Eduardo’s photo') }}">
-              <img src="{{ site_path }}/static/images/eduardo.png" width="800" height="800" alt="{{ p.name }}" fetchpriority="high">
+          <div class="identity">
+            <button class="pixel-avatar" data-view aria-label="{{ t('Ampliar retrato de Eduardo em 8 bits','Enlarge Eduardo’s 8-bit portrait') }}">
+              <img src="{{ site_path }}/static/images/eduardo-8bit.png" width="1024" height="1024" alt="{{ t('Eduardo Lopes em 8 bits','8-bit portrait of Eduardo Lopes') }}" fetchpriority="high">
             </button>
-            <span class="availability flex items-center gap-2.5"><i></i>{{ p.open }}</span>
+            <h1 id="name">{{ p.name }}<span>.</span></h1>
           </div>
-          <h1 id="name">{{ p.name }}<span>.</span></h1>
           <p class="role">{{ p.role }}</p>
           <p class="description">{{ p.intro }}</p>
           <div class="actions flex flex-wrap gap-3.5">
-            <a class="btn primary" href="#projetos">{{ icon('folder-open') }}{{ t('Ver projetos', 'View projects') }}</a>
-            <a class="btn secondary" href="#contato">{{ icon('mail') }}{{ t('Entre em contato', 'Get in touch') }}</a>
+            <a class="btn primary" href="#projetos">{{ icon('folder-open') }}{{ title_words(t('Ver projetos', 'View projects')) }}</a>
+            <a class="btn secondary" href="#contato">{{ icon('mail') }}{{ title_words(t('Entre em contato', 'Get in touch')) }}</a>
           </div>
           {{ socials(p) }}
         </div>
         {{ editor(p, t, icon, accent) }}
       </div>
     </div>
-    <div class="stack"><ul class="wrap flex justify-between items-center">{% for id, name in p.tech %}
-      <li class="flex items-center gap-2.5">{{ icon(id) }}{{ name }}</li>{% endfor %}
-    </ul></div>
+    <div class="stack" role="region" aria-label="{{ t('Ferramentas e tecnologias','Tools and technologies') }}">
+      <div class="wrap stack-heading">
+        <p>{{ title_words(t('Ferramentas e tecnologias','Tools and technologies')) }}</p>
+      </div>
+      <div class="stack-track" style="--tools-duration: {{ p.tech|length * 4 }}s">
+        {% for copy in range(2) %}
+        <ul class="stack-group" {% if copy %}aria-hidden="true"{% endif %}>{% for id, name in p.tech %}
+          <li data-icon="{{ id }}">{{ icon(id) }}{{ name }}</li>{% endfor %}
+        </ul>
+        {% endfor %}
+      </div>
+    </div>
   </section>
-  <section class="section wrap split" id="sobre" aria-labelledby="sobre-title">
-    {{ heading('sobre',t('Sobre mim','About me')) }}
+  <section class="section wrap" id="sobre" aria-labelledby="sobre-title">
+    {{ heading('sobre',t('Sobre Mim','About Me')) }}
     <div class="copy space-y-5">{% for paragraph in p.about %}<p>{{ paragraph }}</p>{% endfor %}</div>
   </section>
-  <section class="section wrap split" id="experiencia" aria-labelledby="experiencia-title">
+  <section class="section wrap" id="experiencia" aria-labelledby="experiencia-title">
     {{ heading('experiencia',p.nav.experiencia) }}
-    <div>
-      <article>
+    <div class="experience-content">
+      <article class="experience-card">
+        <div class="institution-logo experience-logo"><img src="{{ site_path }}/static/images/institutions/djali.png" alt="Djali Mentoria" width="480" height="226" loading="lazy"></div>
         <div class="eyebrow">{{ icon('briefcase-business') }}{{ t('Experiência profissional','Work experience') }}</div>
-        <div class="flex flex-wrap gap-2 items-baseline justify-between"><h3>{{ p.job.company }}</h3><span class="date">{{ p.job.period }}</span></div>
+        <div class="flex flex-wrap gap-2 items-baseline justify-between"><h3>{{ title_words(p.job.company) }}</h3><span class="date">{{ p.job.period }}</span></div>
         <p class="subtitle">{{ p.job.role }}</p>
         <ul class="bullets">{% for line in p.job.points %}<li>{{ line }}</li>{% endfor %}</ul>
         {{ tags(p.job.stack) }}
       </article>
       <article class="initiative">
+        <div class="institution-logo experience-logo"><img src="{{ site_path }}/static/images/institutions/gerando-falcoes.webp" alt="Gerando Falcões" width="1032" height="254" loading="lazy"></div>
         <div class="eyebrow">{{ icon('book-open') }}{{ t('Aprendizado em IA','AI learning initiative') }}</div>
-        <h3>{{ p.initiative.title }}</h3><p class="subtitle">{{ p.initiative.partners }}</p>
+        <h3>{{ title_words(p.initiative.title) }}</h3><p class="subtitle">{{ p.initiative.partners }}</p>
         <p>{{ p.initiative.text }}</p>
+        <ul class="bullets">{% for line in p.initiative.points %}<li>{{ line }}</li>{% endfor %}</ul>
+        {{ tags(p.initiative.stack) }}
       </article>
     </div>
   </section>
@@ -101,9 +120,9 @@
     {{ heading('habilidades',t('Habilidades técnicas','Technical skills')) }}
     <div class="skills">
       {% for id, name, items in p.skills %}
-      <article class="skill grid items-center">
+      <article class="skill grid items-center" data-icon="{{ id }}">
         <div class="flex gap-4 items-center">{{ icon(id) }}
-          <div><h3>{{ name }}</h3>{% if id=='brain-circuit' %}<p>{{ t('Em estudo e desenvolvimento','Ongoing study and practice') }}</p>{% endif %}</div>
+          <div><h3>{{ title_words(name) }}</h3>{% if id=='brain-circuit' %}<p>{{ t('Em estudo e desenvolvimento','Ongoing study and practice') }}</p>{% endif %}</div>
         </div>
         {{ tags(items, with_icons=true) }}
       </article>
@@ -128,54 +147,58 @@
         </figcaption>
       </figure>
       <div>
-        <div class="eyebrow">{{ icon('layers' if not project.repo else 'github') }}{{ project.status }}</div>
-        <h3>{{ project.name }}</h3><p class="mt-4">{{ project.summary }}</p>
+        <h3>{{ title_words(project.name) }}</h3><p class="mt-4">{{ project.summary }}</p>
         <ul class="bullets">{% for feature in project.features %}<li>{{ feature }}</li>{% endfor %}</ul>
         {{ tags(project.stack) }}
         <div class="flex flex-wrap gap-3 mt-7">
-          <a class="btn primary" href="{{ project.site }}" target="_blank" rel="noopener noreferrer">{{ icon('globe') }}{{ t('Ver demonstração','View demo') if project.repo else t('Acessar site','Visit website') }}</a>
+          <a class="btn primary" href="{{ project.site }}" target="_blank" rel="noopener noreferrer">{{ icon('globe') }}{{ title_words(t('Ver demonstração','View demo') if project.repo else t('Acessar site','Visit website')) }}</a>
+          {% if project.instagram %}<a class="btn secondary" href="{{ project.instagram }}" target="_blank" rel="noopener noreferrer" aria-label="{{ project.name }} · Instagram">{{ icon('instagram') }}Instagram</a>{% endif %}
           {% if project.repo %}<a class="btn secondary" href="{{ project.repo }}" target="_blank" rel="noopener noreferrer">{{ icon('github') }}GitHub</a>{% endif %}
         </div>
       </div>
     </article>
     {% endfor %}
   </section>
-  <section class="section wrap split" id="formacao" aria-labelledby="formacao-title">
+  <section class="section wrap" id="formacao" aria-labelledby="formacao-title">
     {{ heading('formacao',p.nav.formacao) }}
-    <div>
+    <div class="education-content">
+      <article class="education-card">
+      <div class="institution-logo"><img src="{{ site_path }}/static/images/institutions/unip.svg" alt="UNIP" width="120" height="42" loading="lazy"></div>
       <div class="eyebrow">{{ icon('graduation-cap') }}{{ p.education.level }}</div>
-      <h3>{{ p.education.course }}</h3><p class="subtitle">{{ p.education.school }}</p>
+      <h3>{{ title_words(p.education.course) }}</h3><p class="subtitle">{{ p.education.school }}</p>
+      </article>
       <div class="credentials">
-        <h3>{{ t('Licenças e certificações', 'Licenses and certifications') }}</h3>
+        <h3>{{ title_words(t('Licenças e certificações', 'Licenses and certifications')) }}</h3>
         <ul class="credential-list">
           {% for credential in p.credentials %}
           <li class="credential">
-            <h4>{{ credential.title }}</h4>
+            <div class="institution-logo {{ credential.logo }}"><img src="{{ site_path }}/static/images/institutions/{{ credential.logo }}.svg" alt="{{ credential.issuer }}" width="140" height="48" loading="lazy"></div>
+            <h4>{{ title_words(credential.title) }}</h4>
             <p class="date">{{ credential.issuer }} · <time datetime="{{ credential.issued }}">{{ credential.date }}</time></p>
             {{ tags(credential.skills) }}
-            {% if credential.url %}
-            <a class="credential-link" href="{{ credential.url }}" target="_blank" rel="noopener noreferrer">
-              {{ t('Ver credencial', 'View credential') }}{{ icon('external-link') }}
-            </a>
-            {% endif %}
           </li>
           {% endfor %}
         </ul>
       </div>
     </div>
   </section>
-  <section class="section wrap split" id="contato" aria-labelledby="contato-title">
+  <section class="section wrap" id="contato" aria-labelledby="contato-title">
     {{ heading('contato',p.nav.contato) }}
-    <div>
+    <div class="contact-content">
       <p class="contact-text">{{ p.contact }}</p>
       <div class="email flex items-center gap-2">
-        <a href="mailto:{{ p.email }}" class="inline-flex items-center gap-3">{{ icon('mail') }}{{ p.email }}</a>
+        <a href="mailto:{{ p.email }}" class="inline-flex items-center gap-3"><img class="email-logo" src="{{ site_path }}/static/images/gmail.png" width="48" height="48" alt="" aria-hidden="true" loading="lazy">{{ p.email }}</a>
         <button data-copy="email" class="icon-btn" aria-label="{{ t('Copiar e-mail','Copy email') }}">{{ icon('copy') }}</button>
       </div>
       {{ socials(p) }}
+      <div class="cv-downloads" aria-labelledby="cv-title">
+        <h3 id="cv-title">{{ title_words(t('Baixe meu currículo', 'Download my CV')) }}</h3>
+        <div class="cv-actions">
+          <a class="btn secondary" href="{{ site_path }}/static/cv/eduardo-lopes-cv.docx" download="Eduardo-Lopes-CV.docx">{{ icon('folder-open') }}{{ t('Baixar', 'Download') }}</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
-<footer class="wrap flex justify-between items-center">{{ logo(p) }}<a href="#inicio">{{ t('Voltar ao início','Back to top') }}</a></footer>
 {% endmacro %}
 

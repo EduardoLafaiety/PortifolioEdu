@@ -1,6 +1,7 @@
 <!doctype html>
-<html lang="{{ 'pt-BR' if p.lang == 'pt' else 'en' }}" data-default="{{ accent }}"
-      data-site-path="{{ site_path }}" data-english-suffix="{{ english_suffix | default('/en') }}">
+{% set page_paths = page_paths | default({'pt':'/','en':'/en','es':'/es'}) %}
+<html lang="{{ p.locale }}" data-default="{{ accent }}"
+      data-site-path="{{ site_path }}" data-page-paths='{{ page_paths | tojson }}'>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,24 +9,24 @@
   <meta name="description" content="{{ p.intro }}">
   <meta name="author" content="{{ p.name }}">
   <meta name="theme-color" content="#000000">
-  {% set english_url = base + (english_suffix | default('/en')) %}
-  {% set url = base + '/' if p.lang == 'pt' else english_url %}
+  {% set url = base + page_paths[p.lang] %}
   <link rel="canonical" href="{{ url }}">
-  <link rel="alternate" hreflang="pt-BR" href="{{ base }}/">
-  <link rel="alternate" hreflang="en" href="{{ english_url }}">
+  {% for lang, path in page_paths.items() %}
+  <link rel="alternate" hreflang="{{ 'pt-BR' if lang == 'pt' else lang }}" href="{{ base }}{{ path }}">
+  {% endfor %}
   <link rel="alternate" hreflang="x-default" href="{{ base }}/">
   <meta property="og:title" content="{{ p.name }} | {{ p.role }}">
   <meta property="og:description" content="{{ p.intro }}">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="{{ url }}">
-  <meta property="og:locale" content="{{ 'pt_BR' if p.lang == 'pt' else 'en_US' }}">
+  <meta property="og:locale" content="{{ {'pt':'pt_BR','en':'en_US','es':'es_ES'}[p.lang] }}">
   <meta property="og:image" content="{{ base }}/static/images/share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{{ p.name }} | Software & AI Engineer">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="{{ site_path }}/static/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="{{ site_path }}/static/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ site_path }}/static/fonts/space-grotesk.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="{{ site_path }}/static/site.css">
   <script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"Person",
     "name":p.name,"url":url,"image":base+"/static/images/eduardo.png",
@@ -37,7 +38,9 @@
 {% include "icons.html" %}
 {% from "page.html" import page with context %}
 <div id="view">{{ page(p) }}</div>
-<template id="translation">{{ page(alternate) }}</template>
+{% for alternate in alternates %}
+<template data-translation="{{ alternate.lang }}">{{ page(alternate) }}</template>
+{% endfor %}
 <dialog id="viewer"><button class="icon-btn" data-close></button><img alt=""><div class="controls justify-center"></div></dialog>
 <div role="status" id="notice"></div>
 </body>

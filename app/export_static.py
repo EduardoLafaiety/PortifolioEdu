@@ -10,7 +10,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from .content import ACCENT, content
 
 ROOT = Path(__file__).resolve().parent
-PAGE_PATHS = {"pt": "/", "en": "/en/"}
+PAGE_PATHS = {"pt": "/", "en": "/en/", "es": "/es/"}
 
 
 def export_site(base_url, output):
@@ -30,11 +30,11 @@ def export_site(base_url, output):
         directory.mkdir(parents=True, exist_ok=True)
         html = template.render(
             p=pages[lang],
-            alternate=pages["en" if lang == "pt" else "pt"],
+            alternates=[page for code, page in pages.items() if code != lang],
             accent=ACCENT,
             base=base_url,
             site_path=site_path,
-            english_suffix=PAGE_PATHS["en"],
+            page_paths=PAGE_PATHS,
         )
         (directory / "index.html").write_text(html, encoding="utf-8")
         url = ElementTree.SubElement(sitemap, "url")
