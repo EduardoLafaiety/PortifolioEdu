@@ -327,6 +327,9 @@ h4,
 .socials .icon {
   font-size: 1.13rem;
 }
+.socials a[href*="linkedin.com"] .icon {
+  color: #0a66c2;
+}
 .socials a:hover,
 .locale:hover {
   color: var(--mark);
