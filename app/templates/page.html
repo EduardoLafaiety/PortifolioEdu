@@ -100,7 +100,7 @@
     <div class="experience-content">
       <article class="experience-card">
         <div class="institution-logo experience-logo"><img src="{{ site_path }}/static/images/institutions/djali.png" alt="Djali Mentoria" width="480" height="226" loading="lazy"></div>
-        <div class="eyebrow">{{ icon('briefcase-business') }}{{ t('Experiência profissional','Work experience') }}</div>
+        <div class="eyebrow">{{ icon('briefcase-business') }}{{ t('Experiência Profissional','Work experience') }}</div>
         <div class="flex flex-wrap gap-2 items-baseline justify-between"><h3>{{ title_words(p.job.company) }}</h3><span class="date">{{ p.job.period }}</span></div>
         <p class="subtitle">{{ p.job.role }}</p>
         <ul class="bullets">{% for line in p.job.points %}<li>{{ line }}</li>{% endfor %}</ul>
