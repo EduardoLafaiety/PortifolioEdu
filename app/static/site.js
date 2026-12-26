@@ -194,10 +194,32 @@ function step(container, direction) {
   }
 }
 
+const logoAnimations = new WeakMap();
+function spinLogo(button) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const image = $("img", button);
+  if (logoAnimations.get(image)?.playState === "running") return;
+  button.classList.add("is-spinning");
+  const animation = image.animate(
+    [{ transform: "rotateY(0deg)" }, { transform: "rotateY(360deg)" }],
+    { duration: 950, easing: "cubic-bezier(.22,.61,.36,1)" },
+  );
+  logoAnimations.set(image, animation);
+  animation.finished.finally(() => button.classList.remove("is-spinning"));
+}
+document.addEventListener("pointerover", (event) => {
+  const button = event.target.closest("[data-logo-spin]");
+  if (button && !button.contains(event.relatedTarget)) spinLogo(button);
+});
+document.addEventListener("focusin", (event) => {
+  if (event.target.matches("[data-logo-spin]:focus-visible")) spinLogo(event.target);
+});
+
 document.addEventListener("click", (event) => {
   const el = event.target.closest("button, a, dialog");
   if (!event.target.closest("header") || el?.matches("header a")) menu(false);
   if (!el) return;
+  if (el.matches("[data-logo-spin]")) spinLogo(el);
   if (el.id === "menu") menu(el.getAttribute("aria-expanded") === "false");
   if (el.matches("[data-theme-toggle]")) {
     update("theme", settings.theme === "dark" ? "light" : "dark");

@@ -236,10 +236,40 @@ input[type="color"] {
   width: fit-content;
   max-width: 100%;
 }
+.avatar-status-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.8rem, 2vw, 1.5rem);
+  margin-bottom: 1.25rem;
+  max-width: 100%;
+}
+.opportunity-status {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 15rem;
+  font-size: clamp(0.75rem, 1.1vw, 0.9rem);
+  font-weight: 600;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.opportunity-status span {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: none;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 10px #4ade8050;
+}
 .pixel-avatar {
   display: block;
-  width: clamp(8.5rem, 12vw, 11.5rem);
+  width: clamp(9.25rem, 13vw, 12.5rem);
+  flex: none;
   aspect-ratio: 1;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  overflow: hidden;
+  padding: 0.3rem;
   cursor: zoom-in;
 }
 .pixel-avatar img {
@@ -856,27 +886,54 @@ h3 {
   align-items: center;
   height: 3.5rem;
   margin-bottom: 1.75rem;
+  width: 10rem;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  perspective: 600px;
 }
 .institution-logo img {
+  --logo-filter: brightness(1);
   width: auto;
   max-width: 10rem;
   height: auto;
   max-height: 3.5rem;
   object-fit: contain;
+  filter: var(--logo-filter) drop-shadow(0 0 0 transparent);
+  transition: filter 200ms ease;
+}
+.institution-logo:is(:hover, :focus-visible, .is-spinning) img {
+  filter: var(--logo-filter) drop-shadow(0 0 8px var(--accent));
+}
+.institution-logo:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 8px;
+  border-radius: 3px;
+}
+.basketball-logo img {
+  width: 13.75rem;
+  max-width: 13.75rem;
+}
+.basketball-logo {
+  width: 13.75rem;
+}
+.experience-logo {
+  width: 12rem;
 }
 .experience-logo img {
   max-width: 12rem;
 }
-:root[data-theme="light"] .experience-logo img {
-  filter: brightness(0);
+:root[data-theme="light"] .experience-logo img,
+:root[data-theme="light"] .basketball-logo img {
+  --logo-filter: brightness(0);
 }
 .institution-logo.anthropic img,
 .institution-logo.alura img {
-  filter: brightness(0) invert(1);
+  --logo-filter: brightness(0) invert(1);
 }
 :root[data-theme="light"] .institution-logo.anthropic img,
 :root[data-theme="light"] .institution-logo.alura img {
-  filter: none;
+  --logo-filter: brightness(1);
 }
 .credential-list {
   display: grid;
@@ -1010,8 +1067,8 @@ figure button[data-view] .icon {
   letter-spacing: -0.025em;
 }
 .email-logo {
-  width: 1.3em;
-  height: 1.3em;
+  width: 1.1em;
+  height: 1.1em;
   object-fit: contain;
   flex: none;
 }

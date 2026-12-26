@@ -64,6 +64,18 @@ def test_page(path, language, role):
     assert not doc.select("#view #formacao .credential a")
     assert "Alura" in credentials[1].get_text()
     assert "ColAI" in doc.select_one("#view .initiative").text
+    status = {
+        "pt-BR": "Aberto a Novas Oportunidades",
+        "en": "Open to New Opportunities",
+        "es": "Abierto a Nuevas Oportunidades",
+    }
+    assert doc.select_one("#view .opportunity-status").get_text(strip=True) == status[language]
+    assert doc.select_one("#view .pixel-avatar[data-view] img")
+    logos = doc.select("#view [data-logo-spin]")
+    assert len(logos) == 6
+    assert {logo.select_one("img")["alt"] for logo in logos} == {
+        "Djali Mentoria", "Gerando Falcões", "Basketball Practice", "UNIP", "Anthropic", "Alura"
+    }
     assert [option["value"] for option in doc.select("#view header select option")] == ["pt", "en", "es"]
     assert len(doc.select("template[data-translation]")) == 2
 

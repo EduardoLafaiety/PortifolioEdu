@@ -62,9 +62,12 @@
       <div class="wrap hero relative grid items-center">
         <div class="intro">
           <div class="identity">
-            <button class="pixel-avatar" data-view aria-label="{{ t('Ampliar retrato de Eduardo em 8 bits','Enlarge Eduardo’s 8-bit portrait') }}">
-              <img src="{{ site_path }}/static/images/eduardo-8bit.png" width="1024" height="1024" alt="{{ t('Eduardo Lopes em 8 bits','8-bit portrait of Eduardo Lopes') }}" fetchpriority="high">
-            </button>
+            <div class="avatar-status-row">
+              <button class="pixel-avatar" data-view aria-label="{{ t('Ampliar retrato de Eduardo em 8 bits','Enlarge Eduardo’s 8-bit portrait') }}">
+                <img src="{{ site_path }}/static/images/eduardo-8bit.png" width="1024" height="1024" alt="{{ t('Eduardo Lopes em 8 bits','8-bit portrait of Eduardo Lopes') }}" fetchpriority="high">
+              </button>
+              <p class="opportunity-status"><span aria-hidden="true"></span>{{ t('Aberto a Novas Oportunidades','Open to New Opportunities') }}</p>
+            </div>
             <h1 id="name">{{ p.name }}<span>.</span></h1>
           </div>
           <p class="role">{{ p.role }}</p>
@@ -99,16 +102,16 @@
     {{ heading('experiencia',p.nav.experiencia) }}
     <div class="experience-content">
       <article class="experience-card">
-        <div class="institution-logo experience-logo"><img src="{{ site_path }}/static/images/institutions/djali.png" alt="Djali Mentoria" width="480" height="226" loading="lazy"></div>
+        <button type="button" class="institution-logo experience-logo" data-logo-spin aria-label="{{ t('Animar logotipo','Animate logo') }} · Djali Mentoria"><img src="{{ site_path }}/static/images/institutions/djali.png" alt="Djali Mentoria" width="480" height="226" loading="lazy"></button>
         <div class="eyebrow">{{ icon('briefcase-business') }}{{ t('Experiência Profissional','Work experience') }}</div>
         <div class="flex flex-wrap gap-2 items-baseline justify-between"><h3>{{ title_words(p.job.company) }}</h3><span class="date">{{ p.job.period }}</span></div>
-        <p class="subtitle">{{ p.job.role }}</p>
+        <p class="subtitle">{{ title_words(p.job.role) }}</p>
         <ul class="bullets">{% for line in p.job.points %}<li>{{ line }}</li>{% endfor %}</ul>
         {{ tags(p.job.stack) }}
       </article>
       <article class="initiative">
-        <div class="institution-logo experience-logo"><img src="{{ site_path }}/static/images/institutions/gerando-falcoes.webp" alt="Gerando Falcões" width="1032" height="254" loading="lazy"></div>
-        <div class="eyebrow">{{ icon('book-open') }}{{ t('Aprendizado em IA','AI learning initiative') }}</div>
+        <button type="button" class="institution-logo experience-logo" data-logo-spin aria-label="{{ t('Animar logotipo','Animate logo') }} · Gerando Falcões"><img src="{{ site_path }}/static/images/institutions/gerando-falcoes.webp" alt="Gerando Falcões" width="1032" height="254" loading="lazy"></button>
+        <div class="eyebrow">{{ icon('book-open') }}{{ title_words(t('Aprendizado em Inteligência Artificial','Artificial Intelligence Learning')) }}</div>
         <h3>{{ title_words(p.initiative.title) }}</h3><p class="subtitle">{{ p.initiative.partners }}</p>
         <p>{{ p.initiative.text }}</p>
         <ul class="bullets">{% for line in p.initiative.points %}<li>{{ line }}</li>{% endfor %}</ul>
@@ -147,6 +150,7 @@
         </figcaption>
       </figure>
       <div>
+        <button type="button" class="institution-logo basketball-logo" data-logo-spin aria-label="{{ t('Animar logotipo','Animate logo') }} · {{ project.name }}"><img src="{{ site_path }}/static/images/institutions/basketball-practice.svg" alt="Basketball Practice" width="220" height="60" loading="lazy"></button>
         <h3>{{ title_words(project.name) }}</h3><p class="mt-4">{{ project.summary }}</p>
         <ul class="bullets">{% for feature in project.features %}<li>{{ feature }}</li>{% endfor %}</ul>
         {{ tags(project.stack) }}
@@ -163,7 +167,7 @@
     {{ heading('formacao',p.nav.formacao) }}
     <div class="education-content">
       <article class="education-card">
-      <div class="institution-logo"><img src="{{ site_path }}/static/images/institutions/unip.svg" alt="UNIP" width="120" height="42" loading="lazy"></div>
+      <button type="button" class="institution-logo" data-logo-spin aria-label="{{ t('Animar logotipo','Animate logo') }} · UNIP"><img src="{{ site_path }}/static/images/institutions/unip.svg" alt="UNIP" width="120" height="42" loading="lazy"></button>
       <div class="eyebrow">{{ icon('graduation-cap') }}{{ p.education.level }}</div>
       <h3>{{ title_words(p.education.course) }}</h3><p class="subtitle">{{ p.education.school }}</p>
       </article>
@@ -172,7 +176,7 @@
         <ul class="credential-list">
           {% for credential in p.credentials %}
           <li class="credential">
-            <div class="institution-logo {{ credential.logo }}"><img src="{{ site_path }}/static/images/institutions/{{ credential.logo }}.svg" alt="{{ credential.issuer }}" width="140" height="48" loading="lazy"></div>
+            <button type="button" class="institution-logo {{ credential.logo }}" data-logo-spin aria-label="{{ t('Animar logotipo','Animate logo') }} · {{ credential.issuer }}"><img src="{{ site_path }}/static/images/institutions/{{ credential.logo }}.svg" alt="{{ credential.issuer }}" width="140" height="48" loading="lazy"></button>
             <h4>{{ title_words(credential.title) }}</h4>
             <p class="date">{{ credential.issuer }} · <time datetime="{{ credential.issued }}">{{ credential.date }}</time></p>
             {{ tags(credential.skills) }}
@@ -187,7 +191,7 @@
     <div class="contact-content">
       <p class="contact-text">{{ p.contact }}</p>
       <div class="email flex items-center gap-2">
-        <a href="mailto:{{ p.email }}" class="inline-flex items-center gap-3"><img class="email-logo" src="{{ site_path }}/static/images/gmail.png" width="48" height="48" alt="" aria-hidden="true" loading="lazy">{{ p.email }}</a>
+        <a href="mailto:{{ p.email }}" class="inline-flex items-center gap-3"><img class="email-logo" src="{{ site_path }}/static/images/gmail-2026.png" width="440" height="350" alt="" aria-hidden="true" loading="lazy">{{ p.email }}</a>
         <button data-copy="email" class="icon-btn" aria-label="{{ t('Copiar e-mail','Copy email') }}">{{ icon('copy') }}</button>
       </div>
       {{ socials(p) }}
