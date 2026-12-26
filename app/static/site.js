@@ -12,15 +12,24 @@ let timer;
 
 function syncCodeLanguage() {
   const language = settings.codeLanguage;
-  const extensions = { python: "py", javascript: "js", typescript: "ts" };
-  const filename = "developer." + extensions[language];
+  const extensions = { python: "py", javascript: "js", typescript: "ts", java: "java", csharp: "cs" };
+  const classLanguage = language === "java" || language === "csharp";
+  const filename = (classLanguage ? "Developer." : "developer.") + extensions[language];
   const editor = $(".editor");
   editor.dataset.codeLanguage = language;
   editor.setAttribute("aria-label", editor.dataset.editorLabel + " " + filename);
   $("[data-setting=codeLanguage]", editor).value = language;
   $("[data-code-filename]", editor).textContent = filename;
   $(".editor-file use", editor).setAttribute("href", "#i-" + language);
-  $("[data-code-prefix]", editor).textContent = language === "python" ? "" : "const ";
+  $("[data-code-prefix]", editor).textContent = classLanguage ? "class " : language === "python" ? "" : "const ";
+  $("[data-code-identifier]", editor).textContent = classLanguage ? "Developer" : "eduardo";
+  $("[data-code-assignment]", editor).textContent = classLanguage ? " " : " = ";
+  for (const field of all("[data-code-field]", editor)) {
+    $("[data-code-type]", field).textContent = language === "java" ? "String " : language === "csharp" ? "string " : "";
+    $("[data-code-key]", field).textContent = classLanguage ? field.dataset.codeField : JSON.stringify(field.dataset.codeField);
+    $("[data-code-separator]", field).textContent = classLanguage ? " = " : ": ";
+    $("[data-code-terminator]", field).textContent = classLanguage ? ";" : ",";
+  }
   $("[data-code-suffix]", editor).textContent =
     language === "typescript" ? " as const;" : language === "javascript" ? ";" : "";
 }

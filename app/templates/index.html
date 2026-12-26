@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ p.name }} | {{ p.role }}</title>
+  <title>{{ p.name }}</title>
   <meta name="description" content="{{ p.intro }}">
   <meta name="author" content="{{ p.name }}">
   <meta name="theme-color" content="#000000">
@@ -15,7 +15,7 @@
   <link rel="alternate" hreflang="{{ 'pt-BR' if lang == 'pt' else lang }}" href="{{ base }}{{ path }}">
   {% endfor %}
   <link rel="alternate" hreflang="x-default" href="{{ base }}/">
-  <meta property="og:title" content="{{ p.name }} | {{ p.role }}">
+  <meta property="og:title" content="{{ p.name }}">
   <meta property="og:description" content="{{ p.intro }}">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="{{ url }}">

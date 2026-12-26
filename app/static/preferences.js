@@ -12,7 +12,7 @@ const preferences = (() => {
   const settings = {
     theme: saved.theme === "light" ? "light" : "dark",
     editorTheme: saved.editorTheme === "dark" ? "dark" : "dracula",
-    codeLanguage: ["python", "javascript", "typescript"].includes(saved.codeLanguage)
+    codeLanguage: ["python", "javascript", "typescript", "java", "csharp"].includes(saved.codeLanguage)
       ? saved.codeLanguage : "python",
     rgb: saved.rgb === true,
     color: /^#[0-9a-f]{6}$/i.test(saved.color) ? saved.color : initial,

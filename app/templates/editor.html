@@ -9,6 +9,8 @@
           <option value="python">Python</option>
           <option value="javascript">JavaScript</option>
           <option value="typescript">TypeScript</option>
+          <option value="java">Java</option>
+          <option value="csharp">C#</option>
         </select>
       </label>
       <button hidden class="icon-btn" data-reset aria-label="{{ t('Restaurar personalização','Reset customization') }}" title="{{ t('Restaurar personalização','Reset customization') }}">{{ icon('rotate-ccw') }}</button>
@@ -16,9 +18,9 @@
     </div>
   </div>
   <code class="block">
-    <span class="line"><span class="operator" data-code-prefix></span><span class="variable">eduardo</span> <span class="operator">=</span> <span class="brace">{</span></span>
+    <span class="line"><span class="operator" data-code-prefix></span><span class="variable" data-code-identifier>eduardo</span><span class="operator" data-code-assignment> = </span><span class="brace">{</span></span>
     {% for key, value in [('name', p.name), ('role', 'Software & AI Engineer'), ('color', accent), ('theme', 'dracula'), ('language', t('português','english')), ('rgb', t('desligado','off'))] %}
-    <span class="line indent-code"><span class="key">"{{ key }}"</span>: {% if key in ['name','role'] %}<span class="string">"{{ value }}"</span>{% else %}<label class="edit {{ key }}">{% if key == 'color' %}<i class="swatch"></i>{% endif %}"<span data-value="{{ key }}">{{ value }}</span>"{{ icon('chevron-down') }}{% if key == 'color' %}<input type="color" value="{{ accent }}" aria-label="{{ t('Cor de destaque','Accent color') }}">{% else %}
+    <span class="line indent-code" data-code-field="{{ key }}"><span class="operator" data-code-type></span><span class="key" data-code-key>"{{ key }}"</span><span data-code-separator>: </span>{% if key in ['name','role'] %}<span class="string">"{{ value }}"</span>{% else %}<label class="edit {{ key }}">{% if key == 'color' %}<i class="swatch"></i>{% endif %}"<span data-value="{{ key }}">{{ value }}</span>"{{ icon('chevron-down') }}{% if key == 'color' %}<input type="color" value="{{ accent }}" aria-label="{{ t('Cor de destaque','Accent color') }}">{% else %}
     {% if key == 'theme' %}
       {% set options = [('dracula','dracula'),('dark','dark')] %}
       {% set selected = 'dracula' %}
@@ -34,7 +36,7 @@
     {% endif %}
     <select data-setting="{{ 'editorTheme' if key == 'theme' else key }}" aria-label="{{ label }}">
     {% for val, text in options %}<option value="{{ val }}" {{ 'selected' if val == selected else '' }}>{{ text }}</option>{% endfor %}
-    </select>{% endif %}</label>{% endif %},</span>
+    </select>{% endif %}</label>{% endif %}<span data-code-terminator>,</span></span>
     {% endfor %}
     <span class="line"><span class="brace">}</span><span class="operator" data-code-suffix></span></span>
   </code>

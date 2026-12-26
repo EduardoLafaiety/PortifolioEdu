@@ -25,7 +25,9 @@ def test_page(path, language, role):
     assert response.headers["content-language"] == language
     doc = BeautifulSoup(response.text, "html.parser")
     assert doc.html["lang"] == language
-    assert role in doc.title.text
+    assert doc.title.text == "Eduardo Lopes"
+    assert doc.select_one('meta[property="og:title"]')["content"] == "Eduardo Lopes"
+    assert doc.select_one("#view .role").text == role
     assert doc.select_one('meta[name="description"]')["content"]
     share_image = doc.select_one('meta[property="og:image"]')["content"]
     assert share_image.endswith("/static/images/share-portfolio.png")

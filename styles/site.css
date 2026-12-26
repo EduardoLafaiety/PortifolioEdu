@@ -449,6 +449,8 @@ a[href*="instagram.com"] .icon {
 }
 code {
   counter-reset: num;
+  overflow-x: auto;
+  scrollbar-width: thin;
   line-height: 2.01;
   padding: 1.28em var(--pad) 1.35em;
   font-family: inherit;
