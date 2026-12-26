@@ -100,6 +100,8 @@ Os logotipos de [UNIP](https://www.unip.br/assets/img/logo/logo-unip.svg), [Alur
 
 O avatar em 8 bits foi gerado a partir da foto fornecida pelo titular e está em `app/static/images/eduardo-8bit.png`. O editor usa a [paleta Dracula](https://draculatheme.com/contribute) por padrão, com uma opção de tema escuro alternativo. Os títulos, o nome e o cargo principal usam Space Grotesk.
 
+O cenário pixel art do Super Mario na abertura foi gerado com `image_gen` e está em `app/static/images/mario-overworld.webp`. Ele usa desfoque, baixa opacidade e transição para o fundo do tema para preservar a leitura. O [prompt e os detalhes do recurso](docs/mario-background.md) estão documentados no projeto.
+
 Os logotipos de [Djali](https://djali.com.br/img/djali-logo-papel.png) e [Gerando Falcões](https://gerandofalcoes.com.br/images/logo/logo.webp) foram obtidos nos sites das instituições e são exibidos nos cartões de experiência.
 
 O seletor de idioma no globo oferece português, inglês e espanhol. O ícone de código no cabeçalho do editor alterna entre Python, JavaScript, TypeScript, Java, C#, C e C++, ajustando a extensão, a sintaxe e o código copiado. A linguagem escolhida fica salva no navegador. O editor permite ligar e desligar RGB nas cores de destaque, respeitando a preferência de movimento reduzido do navegador. O ícone do Gmail foi obtido nos [recursos de marca da Google](https://www.gstatic.com/images/branding/product/1x/gmail_48dp.png).

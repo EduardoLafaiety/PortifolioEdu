@@ -222,6 +222,35 @@ input[type="color"] {
 /* Abertura */
 .stage {
   isolation: isolate;
+  overflow: hidden;
+  background: var(--bg);
+}
+.stage::before,
+.stage::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.stage::before {
+  inset: -6px;
+  z-index: -2;
+  background: url("./images/mario-overworld.webp") center bottom / cover no-repeat;
+  opacity: 0.54;
+  filter: blur(3px) saturate(0.7);
+}
+.stage::after {
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    var(--bg) 0%,
+    transparent 24%,
+    transparent 64%,
+    var(--bg) 100%
+  );
+}
+:root[data-theme="light"] .stage::before {
+  opacity: 0.18;
 }
 .hero {
   grid-template-columns: 1.06fr 1fr;
@@ -1140,6 +1169,9 @@ html:has(dialog[open]) {
   }
 }
 @media (max-width: 53rem) {
+  .stage::before {
+    background-position: 12% bottom;
+  }
   .wrap {
     width: min(88%, 38rem);
   }
