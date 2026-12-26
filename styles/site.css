@@ -330,6 +330,9 @@ h4,
 .socials a[href*="linkedin.com"] .icon {
   color: #0a66c2;
 }
+a[href*="instagram.com"] .icon {
+  color: #e4405f;
+}
 .socials a:hover,
 .locale:hover {
   color: var(--mark);
