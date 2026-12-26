@@ -598,6 +598,87 @@ code {
 [data-icon="scan-search"] {
   --tool-color: #2dd4bf;
 }
+/* Cores por ferramenta, inclusive quando compartilham o mesmo SVG. */
+[data-tool="pip"] { --tool-color: #60a5fa; }
+[data-tool="VS Code"] { --tool-color: #38bdf8; }
+[data-tool="Conda"] { --tool-color: #86cc4b; }
+[data-tool="Poetry"] { --tool-color: #93a5ff; }
+[data-tool="pathlib"] { --tool-color: #fbbf24; }
+[data-tool="uv"] { --tool-color: #de5fe9; }
+[data-tool="Live Share"] { --tool-color: #a78bfa; }
+[data-tool="python-dotenv"] { --tool-color: #facc15; }
+[data-tool="venv"] { --tool-color: #34d399; }
+[data-tool="pytest"] { --tool-color: #38bdf8; }
+[data-tool="Ruff"] { --tool-color: #d4ef56; }
+[data-tool="Pydantic"] { --tool-color: #f472b6; }
+[data-tool="Uvicorn"] { --tool-color: #a3e635; }
+[data-tool="OpenAPI"] { --tool-color: #94d82d; }
+[data-tool="Swagger"] { --tool-color: #85ea2d; }
+[data-tool="OAuth"] { --tool-color: #fb923c; }
+[data-tool="JSON"] { --tool-color: #fbbf24; }
+[data-tool="Markdown"] { --tool-color: #cbd5e1; }
+[data-tool="HTTP / HTTPS"] { --tool-color: #60a5fa; }
+[data-tool="SQLAlchemy"] { --tool-color: #f87171; }
+[data-tool="JWT"] { --tool-color: #ec82c9; }
+[data-tool="HTTPX"] { --tool-color: #a5b4fc; }
+[data-tool="Alembic"] { --tool-color: #6ee7b7; }
+[data-tool="SQL"] { --tool-color: #facc15; }
+[data-tool="SQLite"] { --tool-color: #38bdf8; }
+[data-tool="MongoDB"] { --tool-color: #4dbb5f; }
+[data-tool="DuckDB"] { --tool-color: #ffe645; }
+[data-tool="Apache Spark"] { --tool-color: #fb923c; }
+[data-tool="PySpark"] { --tool-color: #f97363; }
+[data-tool="Apache Airflow"] { --tool-color: #34d399; }
+[data-tool="Apache Kafka"] { --tool-color: #e2e8f0; }
+[data-tool="dbt"] { --tool-color: #ff8870; }
+[data-tool="Apache Parquet"] { --tool-color: #60a5fa; }
+[data-tool="PyArrow"] { --tool-color: #e57fb1; }
+[data-tool="Jupyter"] { --tool-color: #fb923c; }
+[data-tool="JupyterLab"] { --tool-color: #f5a656; }
+[data-tool="ipykernel"] { --tool-color: #e6bd6b; }
+[data-tool="NumPy"] { --tool-color: #4dabcf; }
+[data-tool="pandas"] { --tool-color: #b5a0f5; }
+[data-tool="Polars"] { --tool-color: #91b8ef; }
+[data-tool="SciPy"] { --tool-color: #60a5fa; }
+[data-tool="statsmodels"] { --tool-color: #c084fc; }
+[data-tool="Matplotlib"] { --tool-color: #53c4c7; }
+[data-tool="Seaborn"] { --tool-color: #9fbce5; }
+[data-tool="Plotly"] { --tool-color: #818cf8; }
+[data-tool="Power BI"] { --tool-color: #f2c811; }
+[data-tool="Scikit-learn"] { --tool-color: #fbbf24; }
+[data-tool="PyTorch"] { --tool-color: #fb7159; }
+[data-tool="Hugging Face"] { --tool-color: #ffd21e; }
+[data-tool="Transformers"] { --tool-color: #f6c85f; }
+[data-tool="SentencePiece"] { --tool-color: #34d399; }
+[data-tool="Ollama"] { --tool-color: #d1d5db; }
+[data-tool="Streamlit"] { --tool-color: #ff6473; }
+[data-tool="LangChain"] { --tool-color: #5ed0bc; }
+[data-tool="LangGraph"] { --tool-color: #8bdc9a; }
+[data-tool="Model Context Protocol (MCP)"] { --tool-color: #c4b5fd; }
+[data-tool="Linux"] { --tool-color: #f4cf56; }
+[data-tool="Bash"] { --tool-color: #4ade80; }
+[data-tool="PowerShell"] { --tool-color: #60a5fa; }
+[data-tool="Terraform"] { --tool-color: #a78bfa; }
+[data-tool="Amazon Web Services (AWS)"] { --tool-color: #ffb347; }
+[data-tool="AWS SAM CLI"] { --tool-color: #f5c16c; }
+[data-tool="DynamoDB Local"] { --tool-color: #6da4f7; }
+[data-tool="Moto"] { --tool-color: #e5a6f1; }
+[data-tool="SeaweedFS"] { --tool-color: #56d6a5; }
+[data-tool="LocalStack"] { --tool-color: #b8a1ff; }
+[data-tool="GitHub Actions"] { --tool-color: #69a6f8; }
+[data-tool="Docker Compose"] { --tool-color: #60c7ed; }
+[data-tool="Kubernetes"] { --tool-color: #6b9fff; }
+[data-tool="Prometheus"] { --tool-color: #f58763; }
+[data-tool="Grafana"] { --tool-color: #f9b251; }
+[data-tool="MLflow"] { --tool-color: #70b9f7; }
+[data-tool="DVC"] { --tool-color: #c084fc; }
+[data-tool="YAML"] { --tool-color: #ee8599; }
+[data-tool="CSS3"] { --tool-color: #60a5fa; }
+[data-tool="Tailwind CSS"] { --tool-color: #22d3ee; }
+[data-tool="React"] { --tool-color: #61dafb; }
+[data-tool="TypeScript"] { --tool-color: #60a5fa; }
+[data-tool="Express"] { --tool-color: #d1d5db; }
+[data-tool="Mercado Pago"] { --tool-color: #38bdf8; }
 @keyframes tools-scroll {
   to { transform: translateX(-50%); }
 }
@@ -716,9 +797,11 @@ h3 {
   align-content: start;
   transition: border-color 0.2s;
 }
-.skill:hover,
 .credential:hover {
   border-color: var(--accent);
+}
+.skill:hover {
+  border-color: var(--category-color);
 }
 .education-content,
 .experience-content,
@@ -798,8 +881,26 @@ h3 {
   height: 0.875rem;
 }
 .skill h3 {
+  color: var(--category-color);
   font-size: 1.4rem;
   letter-spacing: -0.025em;
+}
+.skill[data-icon="python"] { --category-color: #facc15; }
+.skill[data-icon="server"] { --category-color: #2dd4bf; }
+.skill[data-icon="database"] { --category-color: #60a5fa; }
+.skill[data-icon="table-2"] { --category-color: #fb923c; }
+.skill[data-icon="brain-circuit"] { --category-color: #c084fc; }
+.skill[data-icon="globe"] { --category-color: #22d3ee; }
+.skill[data-icon="panels-top-left"] { --category-color: #f472b6; }
+.skill[data-icon="terminal"] { --category-color: #4ade80; }
+:root[data-theme="light"] .skill {
+  --category-ink: color-mix(in srgb, var(--category-color) 60%, #000);
+}
+:root[data-theme="light"] .skill h3 {
+  color: var(--category-ink);
+}
+.skill > div > .icon {
+  color: var(--category-ink, var(--category-color));
 }
 .skill p {
   margin-top: 0.45rem;

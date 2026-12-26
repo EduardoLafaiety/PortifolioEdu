@@ -11,7 +11,7 @@
 {% macro tags(items, with_icons=false) %}
 <ul class="tags flex flex-wrap gap-2">
   {%- for item in items %}
-    <li{% if with_icons %} data-icon="{{ item[0] }}"{% endif %}>{% if with_icons %}{{ icon(item[0]) }}{{ item[1] }}{% else %}{{ item }}{% endif %}</li>
+    <li{% if with_icons %} data-icon="{{ item[0] }}" data-tool="{{ item[1] }}"{% endif %}>{% if with_icons %}{{ icon(item[0]) }}{{ item[1] }}{% else %}{{ item }}{% endif %}</li>
   {%- endfor %}
 </ul>
 {% endmacro %}
@@ -85,7 +85,7 @@
       <div class="stack-track" style="--tools-duration: {{ p.tech|length * 4 }}s">
         {% for copy in range(2) %}
         <ul class="stack-group" {% if copy %}aria-hidden="true"{% endif %}>{% for id, name in p.tech %}
-          <li data-icon="{{ id }}">{{ icon(id) }}{{ name }}</li>{% endfor %}
+          <li data-icon="{{ id }}" data-tool="{{ name }}">{{ icon(id) }}{{ name }}</li>{% endfor %}
         </ul>
         {% endfor %}
       </div>
