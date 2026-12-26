@@ -1,6 +1,7 @@
 """Traduções em espanhol para os textos compartilhados do portfólio."""
 
 SPANISH = {
+    "Code language": "Lenguaje del código",
     "8-bit portrait of Eduardo Lopes": "Retrato de Eduardo Lopes en 8 bits",
     "A subscription platform for basketball players to plan, follow and log individual workouts.": "Plataforma de suscripción para que jugadores de baloncesto planifiquen, realicen y registren sus entrenamientos individuales.",
     "AI agents": "Agentes de IA",

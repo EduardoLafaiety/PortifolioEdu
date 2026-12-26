@@ -10,7 +10,23 @@ const { settings, update, initial } = preferences;
 let gallery = null;
 let timer;
 
+function syncCodeLanguage() {
+  const language = settings.codeLanguage;
+  const extensions = { python: "py", javascript: "js", typescript: "ts" };
+  const filename = "developer." + extensions[language];
+  const editor = $(".editor");
+  editor.dataset.codeLanguage = language;
+  editor.setAttribute("aria-label", editor.dataset.editorLabel + " " + filename);
+  $("[data-setting=codeLanguage]", editor).value = language;
+  $("[data-code-filename]", editor).textContent = filename;
+  $(".editor-file use", editor).setAttribute("href", "#i-" + language);
+  $("[data-code-prefix]", editor).textContent = language === "python" ? "" : "const ";
+  $("[data-code-suffix]", editor).textContent =
+    language === "typescript" ? " as const;" : language === "javascript" ? ";" : "";
+}
+
 function syncControls() {
+  syncCodeLanguage();
   $("input[type=color]").value = settings.color;
   $("[data-value=color]").textContent = settings.color;
   $("[data-value=theme]").textContent = settings.editorTheme;
@@ -19,7 +35,7 @@ function syncControls() {
   const rgbSelect = $("[data-setting=rgb]");
   rgbSelect.value = settings.rgb ? "on" : "off";
   $("[data-value=rgb]").textContent = rgbSelect.selectedOptions[0].textContent;
-  $("[data-reset]").hidden = settings.color === initial && settings.editorTheme === "dracula" && !settings.rgb;
+  $("[data-reset]").hidden = settings.color === initial && settings.editorTheme === "dracula" && !settings.rgb && settings.codeLanguage === "python";
   for (const select of all("[data-setting=language]")) select.value = settings.language;
 }
 
@@ -100,7 +116,7 @@ async function copyValue(button) {
             all("input, select, svg", clone).forEach((el) => el.remove());
             return (
               (line.classList.contains("indent-code") ? "    " : "") +
-              clone.textContent.trim()
+              clone.textContent.replace(/\s*\n\s*/g, "").trim()
             );
           })
           .join("\n");
@@ -169,6 +185,7 @@ document.addEventListener("click", (event) => {
   if (el.matches("[data-reset]")) {
     update("color", initial);
     update("editorTheme", "dracula");
+    update("codeLanguage", "python");
     update("rgb", false);
     syncControls();
     $("input[type=color]").focus();

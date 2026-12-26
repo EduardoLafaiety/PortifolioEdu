@@ -1,15 +1,22 @@
 {% macro editor(p, t, icon, accent) %}
-<div class="editor" role="region" aria-label="{{ t('Editor interativo', 'Interactive editor') }} developer.py">
+<div class="editor" role="region" aria-label="{{ t('Editor interativo', 'Interactive editor') }} developer.py" data-editor-label="{{ t('Editor interativo', 'Interactive editor') }}">
   <div class="titlebar flex items-center justify-between">
     <div aria-hidden="true" class="lights flex gap-2"><i></i><i></i><i></i></div>
-    <span class="flex items-center gap-2">{{ icon('python') }}developer.py</span>
+    <span class="editor-file flex items-center gap-2">{{ icon('python') }}<b data-code-filename>developer.py</b></span>
     <div class="editor-actions flex items-center gap-2">
+      <label class="icon-btn code-language-control" title="{{ t('Linguagem do código','Code language') }}">{{ icon('code-xml') }}
+        <select data-setting="codeLanguage" aria-label="{{ t('Linguagem do código','Code language') }}">
+          <option value="python">Python</option>
+          <option value="javascript">JavaScript</option>
+          <option value="typescript">TypeScript</option>
+        </select>
+      </label>
       <button hidden class="icon-btn" data-reset aria-label="{{ t('Restaurar personalização','Reset customization') }}" title="{{ t('Restaurar personalização','Reset customization') }}">{{ icon('rotate-ccw') }}</button>
       <button class="icon-btn" data-copy="code" aria-label="{{ t('Copiar código','Copy code') }}">{{ icon('copy') }}</button>
     </div>
   </div>
   <code class="block">
-    <span class="line"><span class="variable">eduardo</span> <span class="operator">=</span> <span class="brace">{</span></span>
+    <span class="line"><span class="operator" data-code-prefix></span><span class="variable">eduardo</span> <span class="operator">=</span> <span class="brace">{</span></span>
     {% for key, value in [('name', p.name), ('role', 'Software & AI Engineer'), ('color', accent), ('theme', 'dracula'), ('language', t('português','english')), ('rgb', t('desligado','off'))] %}
     <span class="line indent-code"><span class="key">"{{ key }}"</span>: {% if key in ['name','role'] %}<span class="string">"{{ value }}"</span>{% else %}<label class="edit {{ key }}">{% if key == 'color' %}<i class="swatch"></i>{% endif %}"<span data-value="{{ key }}">{{ value }}</span>"{{ icon('chevron-down') }}{% if key == 'color' %}<input type="color" value="{{ accent }}" aria-label="{{ t('Cor de destaque','Accent color') }}">{% else %}
     {% if key == 'theme' %}
@@ -29,7 +36,7 @@
     {% for val, text in options %}<option value="{{ val }}" {{ 'selected' if val == selected else '' }}>{{ text }}</option>{% endfor %}
     </select>{% endif %}</label>{% endif %},</span>
     {% endfor %}
-    <span class="line brace">}</span>
+    <span class="line"><span class="brace">}</span><span class="operator" data-code-suffix></span></span>
   </code>
 </div>
 {% endmacro %}
