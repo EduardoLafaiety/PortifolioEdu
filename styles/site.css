@@ -902,6 +902,13 @@ h3 {
 .skill > div > .icon {
   color: var(--category-ink, var(--category-color));
 }
+:root[data-rgb="on"] .skill h3,
+:root[data-rgb="on"] .skill > div > .icon {
+  color: var(--mark);
+}
+:root[data-rgb="on"] .skill:hover {
+  border-color: var(--accent);
+}
 .skill p {
   margin-top: 0.45rem;
   font-size: 0.79rem;
