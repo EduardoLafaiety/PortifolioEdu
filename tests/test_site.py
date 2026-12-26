@@ -53,7 +53,8 @@ def test_page(path, language, role):
     assert [heading.get_text(strip=True) for heading in doc.select("#view .project h3")] == [
         "Basketball Practice"
     ]
-    assert "UNIP" in doc.select_one("#view #formacao").text
+    assert doc.select_one("#view #formacao .education-card .subtitle").text == "Universidade Paulista"
+    assert doc.select_one('#view #formacao .education-card img[alt="UNIP"]')
     credentials = doc.select("#view #formacao .credential")
     assert [entry.select_one("time")["datetime"] for entry in credentials] == [
         "2026-12", "2026-01"
