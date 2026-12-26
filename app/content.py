@@ -167,7 +167,7 @@ def content(lang: str) -> dict:
             },
         ],
         "education": {
-            "school": "Universidade Paulista — UNIP",
+            "school": "Universidade Paulista",
             "course": tr("Análise e Desenvolvimento de Sistemas", "Systems Analysis and Development"),
             "level": tr("Graduação Tecnológica", "Technology degree"),
         },
