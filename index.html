@@ -53,7 +53,7 @@ const preferences = (() => {
   const settings = {
     theme: saved.theme === "light" ? "light" : "dark",
     editorTheme: saved.editorTheme === "dark" ? "dark" : "dracula",
-    codeLanguage: ["python", "javascript", "typescript", "java", "csharp"].includes(saved.codeLanguage)
+    codeLanguage: ["python", "javascript", "typescript", "java", "csharp", "c", "cpp"].includes(saved.codeLanguage)
       ? saved.codeLanguage : "python",
     rgb: saved.rgb === true,
     color: /^#[0-9a-f]{6}$/i.test(saved.color) ? saved.color : initial,
@@ -235,6 +235,8 @@ const preferences = (() => {
 <symbol id="i-javascript" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="3" fill="#f7df1e"/><text x="4" y="18" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#111">JS</text></symbol>
 <symbol id="i-typescript" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="3" fill="#3178c6"/><text x="3" y="18" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#fff">TS</text></symbol>
 <symbol id="i-csharp" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="3" fill="#68217a"/><text x="3" y="17" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#fff">C#</text></symbol>
+<symbol id="i-c" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="3" fill="#5c7fa3"/><text x="6" y="18" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#fff">C</text></symbol>
+<symbol id="i-cpp" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="3" fill="#00599c"/><text x="2" y="17" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#fff">C++</text></symbol>
 </defs></svg>
 
 <div id="view">
@@ -318,6 +320,8 @@ const preferences = (() => {
           <option value="typescript">TypeScript</option>
           <option value="java">Java</option>
           <option value="csharp">C#</option>
+          <option value="c">C</option>
+          <option value="cpp">C++</option>
         </select>
       </label>
       <button hidden class="icon-btn" data-reset aria-label="Restaurar personalização" title="Restaurar personalização"><svg class="icon" aria-hidden="true"><use href="#i-rotate-ccw"/></svg></button>
@@ -325,6 +329,7 @@ const preferences = (() => {
     </div>
   </div>
   <code class="block">
+    <span data-code-prelude></span>
     <span class="line"><span class="operator" data-code-prefix></span><span class="variable" data-code-identifier>eduardo</span><span class="operator" data-code-assignment> = </span><span class="brace">{</span></span>
 
     <span class="line indent-code" data-code-field="name"><span class="operator" data-code-type></span><span class="key" data-code-key>"name"</span><span data-code-separator>: </span><span class="string">"Eduardo Lopes"</span><span data-code-terminator>,</span></span>
@@ -1021,6 +1026,8 @@ const preferences = (() => {
           <option value="typescript">TypeScript</option>
           <option value="java">Java</option>
           <option value="csharp">C#</option>
+          <option value="c">C</option>
+          <option value="cpp">C++</option>
         </select>
       </label>
       <button hidden class="icon-btn" data-reset aria-label="Reset customization" title="Reset customization"><svg class="icon" aria-hidden="true"><use href="#i-rotate-ccw"/></svg></button>
@@ -1028,6 +1035,7 @@ const preferences = (() => {
     </div>
   </div>
   <code class="block">
+    <span data-code-prelude></span>
     <span class="line"><span class="operator" data-code-prefix></span><span class="variable" data-code-identifier>eduardo</span><span class="operator" data-code-assignment> = </span><span class="brace">{</span></span>
 
     <span class="line indent-code" data-code-field="name"><span class="operator" data-code-type></span><span class="key" data-code-key>"name"</span><span data-code-separator>: </span><span class="string">"Eduardo Lopes"</span><span data-code-terminator>,</span></span>
@@ -1724,6 +1732,8 @@ const preferences = (() => {
           <option value="typescript">TypeScript</option>
           <option value="java">Java</option>
           <option value="csharp">C#</option>
+          <option value="c">C</option>
+          <option value="cpp">C++</option>
         </select>
       </label>
       <button hidden class="icon-btn" data-reset aria-label="Restablecer personalización" title="Restablecer personalización"><svg class="icon" aria-hidden="true"><use href="#i-rotate-ccw"/></svg></button>
@@ -1731,6 +1741,7 @@ const preferences = (() => {
     </div>
   </div>
   <code class="block">
+    <span data-code-prelude></span>
     <span class="line"><span class="operator" data-code-prefix></span><span class="variable" data-code-identifier>eduardo</span><span class="operator" data-code-assignment> = </span><span class="brace">{</span></span>
 
     <span class="line indent-code" data-code-field="name"><span class="operator" data-code-type></span><span class="key" data-code-key>"name"</span><span data-code-separator>: </span><span class="string">"Eduardo Lopes"</span><span data-code-terminator>,</span></span>
@@ -2362,8 +2373,8 @@ let timer;
 
 function syncCodeLanguage() {
   const language = settings.codeLanguage;
-  const extensions = { python: "py", javascript: "js", typescript: "ts", java: "java", csharp: "cs" };
-  const classLanguage = language === "java" || language === "csharp";
+  const extensions = { python: "py", javascript: "js", typescript: "ts", java: "java", csharp: "cs", c: "c", cpp: "cpp" };
+  const classLanguage = ["java", "csharp", "cpp"].includes(language);
   const filename = (classLanguage ? "Developer." : "developer.") + extensions[language];
   const editor = $(".editor");
   editor.dataset.codeLanguage = language;
@@ -2371,17 +2382,29 @@ function syncCodeLanguage() {
   $("[data-setting=codeLanguage]", editor).value = language;
   $("[data-code-filename]", editor).textContent = filename;
   $(".editor-file use", editor).setAttribute("href", "#i-" + language);
-  $("[data-code-prefix]", editor).textContent = classLanguage ? "class " : language === "python" ? "" : "const ";
+  const prelude = language === "c" ? [
+    "struct Developer {",
+    "    const char *name, *role, *color;",
+    "    const char *theme, *language, *rgb;",
+    "};",
+  ] : [];
+  $("[data-code-prelude]", editor).replaceChildren(...prelude.map((text) => {
+    const line = document.createElement("span");
+    line.className = text.startsWith("    ") ? "line indent-code" : "line";
+    line.textContent = text.trimStart();
+    return line;
+  }));
+  $("[data-code-prefix]", editor).textContent = language === "c" ? "struct Developer " : language === "cpp" ? "struct " : classLanguage ? "class " : language === "python" ? "" : "const ";
   $("[data-code-identifier]", editor).textContent = classLanguage ? "Developer" : "eduardo";
   $("[data-code-assignment]", editor).textContent = classLanguage ? " " : " = ";
   for (const field of all("[data-code-field]", editor)) {
-    $("[data-code-type]", field).textContent = language === "java" ? "String " : language === "csharp" ? "string " : "";
-    $("[data-code-key]", field).textContent = classLanguage ? field.dataset.codeField : JSON.stringify(field.dataset.codeField);
-    $("[data-code-separator]", field).textContent = classLanguage ? " = " : ": ";
+    $("[data-code-type]", field).textContent = language === "java" ? "String " : language === "csharp" ? "string " : language === "cpp" ? "const char *" : "";
+    $("[data-code-key]", field).textContent = language === "c" ? "." + field.dataset.codeField : classLanguage ? field.dataset.codeField : JSON.stringify(field.dataset.codeField);
+    $("[data-code-separator]", field).textContent = classLanguage || language === "c" ? " = " : ": ";
     $("[data-code-terminator]", field).textContent = classLanguage ? ";" : ",";
   }
   $("[data-code-suffix]", editor).textContent =
-    language === "typescript" ? " as const;" : language === "javascript" ? ";" : "";
+    language === "typescript" ? " as const;" : ["javascript", "c", "cpp"].includes(language) ? ";" : "";
 }
 
 function syncControls() {

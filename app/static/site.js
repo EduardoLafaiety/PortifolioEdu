@@ -12,8 +12,8 @@ let timer;
 
 function syncCodeLanguage() {
   const language = settings.codeLanguage;
-  const extensions = { python: "py", javascript: "js", typescript: "ts", java: "java", csharp: "cs" };
-  const classLanguage = language === "java" || language === "csharp";
+  const extensions = { python: "py", javascript: "js", typescript: "ts", java: "java", csharp: "cs", c: "c", cpp: "cpp" };
+  const classLanguage = ["java", "csharp", "cpp"].includes(language);
   const filename = (classLanguage ? "Developer." : "developer.") + extensions[language];
   const editor = $(".editor");
   editor.dataset.codeLanguage = language;
@@ -21,17 +21,29 @@ function syncCodeLanguage() {
   $("[data-setting=codeLanguage]", editor).value = language;
   $("[data-code-filename]", editor).textContent = filename;
   $(".editor-file use", editor).setAttribute("href", "#i-" + language);
-  $("[data-code-prefix]", editor).textContent = classLanguage ? "class " : language === "python" ? "" : "const ";
+  const prelude = language === "c" ? [
+    "struct Developer {",
+    "    const char *name, *role, *color;",
+    "    const char *theme, *language, *rgb;",
+    "};",
+  ] : [];
+  $("[data-code-prelude]", editor).replaceChildren(...prelude.map((text) => {
+    const line = document.createElement("span");
+    line.className = text.startsWith("    ") ? "line indent-code" : "line";
+    line.textContent = text.trimStart();
+    return line;
+  }));
+  $("[data-code-prefix]", editor).textContent = language === "c" ? "struct Developer " : language === "cpp" ? "struct " : classLanguage ? "class " : language === "python" ? "" : "const ";
   $("[data-code-identifier]", editor).textContent = classLanguage ? "Developer" : "eduardo";
   $("[data-code-assignment]", editor).textContent = classLanguage ? " " : " = ";
   for (const field of all("[data-code-field]", editor)) {
-    $("[data-code-type]", field).textContent = language === "java" ? "String " : language === "csharp" ? "string " : "";
-    $("[data-code-key]", field).textContent = classLanguage ? field.dataset.codeField : JSON.stringify(field.dataset.codeField);
-    $("[data-code-separator]", field).textContent = classLanguage ? " = " : ": ";
+    $("[data-code-type]", field).textContent = language === "java" ? "String " : language === "csharp" ? "string " : language === "cpp" ? "const char *" : "";
+    $("[data-code-key]", field).textContent = language === "c" ? "." + field.dataset.codeField : classLanguage ? field.dataset.codeField : JSON.stringify(field.dataset.codeField);
+    $("[data-code-separator]", field).textContent = classLanguage || language === "c" ? " = " : ": ";
     $("[data-code-terminator]", field).textContent = classLanguage ? ";" : ",";
   }
   $("[data-code-suffix]", editor).textContent =
-    language === "typescript" ? " as const;" : language === "javascript" ? ";" : "";
+    language === "typescript" ? " as const;" : ["javascript", "c", "cpp"].includes(language) ? ";" : "";
 }
 
 function syncControls() {

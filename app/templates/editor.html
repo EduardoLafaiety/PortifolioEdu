@@ -11,6 +11,8 @@
           <option value="typescript">TypeScript</option>
           <option value="java">Java</option>
           <option value="csharp">C#</option>
+          <option value="c">C</option>
+          <option value="cpp">C++</option>
         </select>
       </label>
       <button hidden class="icon-btn" data-reset aria-label="{{ t('Restaurar personalização','Reset customization') }}" title="{{ t('Restaurar personalização','Reset customization') }}">{{ icon('rotate-ccw') }}</button>
@@ -18,6 +20,7 @@
     </div>
   </div>
   <code class="block">
+    <span data-code-prelude></span>
     <span class="line"><span class="operator" data-code-prefix></span><span class="variable" data-code-identifier>eduardo</span><span class="operator" data-code-assignment> = </span><span class="brace">{</span></span>
     {% for key, value in [('name', p.name), ('role', 'Software & AI Engineer'), ('color', accent), ('theme', 'dracula'), ('language', t('português','english')), ('rgb', t('desligado','off'))] %}
     <span class="line indent-code" data-code-field="{{ key }}"><span class="operator" data-code-type></span><span class="key" data-code-key>"{{ key }}"</span><span data-code-separator>: </span>{% if key in ['name','role'] %}<span class="string">"{{ value }}"</span>{% else %}<label class="edit {{ key }}">{% if key == 'color' %}<i class="swatch"></i>{% endif %}"<span data-value="{{ key }}">{{ value }}</span>"{{ icon('chevron-down') }}{% if key == 'color' %}<input type="color" value="{{ accent }}" aria-label="{{ t('Cor de destaque','Accent color') }}">{% else %}
